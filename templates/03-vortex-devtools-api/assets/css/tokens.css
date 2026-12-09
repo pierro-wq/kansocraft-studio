@@ -1,0 +1,221 @@
+/* ==========================================================================
+   VortexAPI — DevTools & Edge Infrastructure Template
+   Surgical 1px grid, Inter + JetBrains Mono, adaptive light/dark tokens.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --brand-primary: #10b981; /* Emerald */
+  --brand-secondary: #3b82f6; /* Cobalt */
+
+  --bg-page: light-dark(#fafafa, #09090b);
+  --bg-surface: light-dark(#ffffff, #111114);
+  --bg-code: light-dark(#f4f4f5, #050507);
+  --bg-glass: light-dark(rgba(250, 250, 250, 0.85), rgba(9, 9, 11, 0.85));
+
+  --text-primary: light-dark(#09090b, #fafafa);
+  --text-secondary: light-dark(#52525b, #a1a1aa);
+  --text-muted: light-dark(#71717a, #71717a);
+
+  --border-subtle: light-dark(#e4e4e7, #27272a);
+  --border-strong: light-dark(#d4d4d8, #3f3f46);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 5rem;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Universal keyboard focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 3px;
+}
+
+/* Tactile feedback */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .btn-interactive {
+    transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  :where(button, .btn-interactive):active {
+    transform: scale(0.97);
+  }
+}
+
+/* Theme toggle icon visibility */
+.theme-icon-light { display: none; }
+.theme-icon-dark { display: inline-flex; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light { display: inline-flex; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark { display: none; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light { display: inline-flex; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark { display: none; }
+
+/* Pure CSS Scroll Progress Bar (Emerald) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      background-color: var(--brand-primary);
+      transform-origin: 0 50%;
+      animation: scale-progress auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0% 100%;
+    }
+    @keyframes scale-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+/* Technical dot-grid backdrop */
+.tech-grid-bg {
+  background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Code Panel Entry Transition */
+@media (prefers-reduced-motion: no-preference) {
+  [data-code-panel]:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    @starting-style {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+
+/* Surgical 1px Grid Cell Hover Illumination */
+.grid-cell {
+  transition: background-color 0.2s ease;
+}
+.grid-cell:hover {
+  background-color: color-mix(in srgb, var(--brand-primary) 5%, var(--bg-page));
+}
+
+/* Dynamic Range Track */
+#req-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    var(--brand-primary) var(--slider-pct, 0%),
+    var(--border-strong) var(--slider-pct, 0%)
+  );
+}
+#req-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--brand-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+/* Progressive scroll reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Native <dialog> Top-Layer Entry & Exit Animations */
+dialog {
+  opacity: 0;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+    @starting-style { transform: translateY(8px) scale(0.97); }
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  @starting-style {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Native <details> FAQ chevron rotation */
+details summary { list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-chevron { transform: rotate(180deg); }

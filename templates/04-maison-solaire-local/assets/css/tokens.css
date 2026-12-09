@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Maison Solaire — Local Business, Restaurant & Artisan Template
+   Organic palette: Warm Stone / Deep Pine + Playfair Display & Plus Jakarta Sans
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --brand-olive: #3f6212;
+  --brand-amber: #b45309;
+
+  --bg-page: light-dark(#f7f5f0, #111311);
+  --bg-surface: light-dark(#efeae1, #191c18);
+  --bg-glass: light-dark(rgba(247, 245, 240, 0.86), rgba(17, 19, 17, 0.86));
+
+  --text-primary: light-dark(#1a1c18, #f4f1ea);
+  --text-secondary: light-dark(#4a4e44, #a8ad9f);
+  --text-muted: light-dark(#6b7063, #7a8072);
+
+  --border-subtle: light-dark(rgba(26, 28, 24, 0.11), rgba(244, 241, 234, 0.11));
+  --border-strong: light-dark(rgba(26, 28, 24, 0.22), rgba(244, 241, 234, 0.22));
+
+  view-transition-name: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 5rem;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .btn-interactive {
+    transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out;
+  }
+  :where(button, .btn-interactive):active {
+    transform: scale(0.97);
+  }
+}
+
+.theme-icon-light { display: none; }
+.theme-icon-dark { display: inline-flex; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light { display: inline-flex; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark { display: none; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light { display: inline-flex; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark { display: none; }
+
+/* Pure CSS Scroll Progress Bar */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--brand-olive), var(--brand-amber));
+      transform-origin: 0 50%;
+      animation: scale-progress auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0% 100%;
+    }
+    @keyframes scale-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+/* Menu Card View Transitions & Hover */
+.menu-item {
+  min-width: 0;
+  view-transition-class: menu-item;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+}
+
+::view-transition { pointer-events: none; }
+::view-transition-group(.menu-item) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Native <dialog> Top-Layer Entry & Exit Animations */
+dialog {
+  opacity: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+
+dialog:modal { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog { transform: translateY(8px) scale(0.97); }
+}
+
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+    @starting-style { transform: translateY(8px) scale(0.97); }
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(17, 19, 17, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(17, 19, 17, 0.7);
+  backdrop-filter: blur(6px);
+  @starting-style {
+    background-color: rgba(17, 19, 17, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog, dialog::backdrop { transition-duration: 0.1s; }
+}
+
+details summary { list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-chevron { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

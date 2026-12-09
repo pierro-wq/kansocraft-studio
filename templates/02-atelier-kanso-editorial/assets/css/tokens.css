@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Atelier Kanso — Editorial Creative Studio Template
+   Design Tokens: Warm Cream / Deep Charcoal + Instrument Serif & Space Grotesk
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --brand-accent: #c2410c; /* Burnt Terracotta */
+  --bg-page: light-dark(#f6f4ef, #0e0e0d);
+  --bg-surface: light-dark(#ece9e1, #171715);
+  --bg-glass: light-dark(rgba(246, 244, 239, 0.84), rgba(14, 14, 13, 0.84));
+
+  --text-primary: light-dark(#141413, #f3f1ec);
+  --text-secondary: light-dark(#52514c, #a8a69e);
+  --text-muted: light-dark(#78766f, #73716a);
+
+  --border-subtle: light-dark(rgba(20, 20, 19, 0.12), rgba(243, 241, 236, 0.12));
+  --border-strong: light-dark(rgba(20, 20, 19, 0.25), rgba(243, 241, 236, 0.25));
+
+  view-transition-name: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 5rem;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Universal keyboard focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 3px;
+}
+
+/* Tactile feedback */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .btn-interactive {
+    transition: transform 150ms ease-out, opacity 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  :where(button, .btn-interactive):active {
+    transform: scale(0.97);
+  }
+}
+
+/* Theme toggle icon visibility */
+.theme-icon-light { display: none; }
+.theme-icon-dark { display: inline-flex; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light { display: inline-flex; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark { display: none; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light { display: inline-flex; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark { display: none; }
+
+/* Pure CSS Scroll Progress Bar (Terracotta) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      background-color: var(--brand-accent);
+      transform-origin: 0 50%;
+      animation: scale-progress auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0% 100%;
+    }
+    @keyframes scale-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+/* Editorial Hero Reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-line {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: editorial-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) forwards;
+  }
+  @keyframes editorial-enter {
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Case-Study Work Row Micro-Interactions & View Transitions */
+.work-row {
+  position: relative;
+  view-transition-class: work-row;
+}
+
+.work-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background-color: var(--brand-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-row:hover::before,
+.work-row:focus-within::before {
+  transform: scaleY(1);
+}
+
+.work-row .work-preview-pill {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.work-row:hover .work-preview-pill,
+.work-row:focus-within .work-preview-pill {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .work-row .work-preview-pill {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-row .work-title {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .work-row:hover .work-title {
+    transform: translateX(6px);
+  }
+}
+
+::view-transition { pointer-events: none; }
+::view-transition-group(.work-row) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Native <dialog> Top-Layer Entry & Exit Animations */
+dialog {
+  opacity: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+    @starting-style { transform: translateY(8px) scale(0.97); }
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(14, 14, 13, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(14, 14, 13, 0.72);
+  backdrop-filter: blur(6px);
+  @starting-style {
+    background-color: rgba(14, 14, 13, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Marquee / Kinetic strip (respects reduced motion) */
+.marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee-scroll 28s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track,
+  .marquee-wrap[data-paused="true"] .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Progressive scroll reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

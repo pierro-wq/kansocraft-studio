@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Solaire — Cuisine de Saison &amp; Feu de Bois · Aix-en-Provence</title>
+  <meta name="description" content="Table de saison au feu de bois à Aix-en-Provence. Producteurs locaux, cave vivante et privatisation de salon.">
+
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+
+  <meta property="og:title" content="Maison Solaire — Cuisine de Saison & Feu de Bois">
+  <meta property="og:description" content="Restaurant, table d'artisans et cave naturelle à Aix-en-Provence.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+</head>
+<body class="min-h-screen antialiased selection:bg-[#3f6212] selection:text-white">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#3f6212] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
+    Aller au contenu
+  </a>
+
+  <!-- Header Sticky -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex shrink-0 items-baseline gap-2 whitespace-nowrap text-lg font-semibold text-[var(--text-primary)]">
+        <span class="font-display">Maison Solaire</span>
+        <span class="hidden text-xs font-medium tracking-widest uppercase text-[#b45309] sm:inline">La Table · Aix</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-7 text-sm font-medium text-[var(--text-secondary)] md:flex">
+        <a href="#carte" class="hover:text-[var(--text-primary)]">La Carte</a>
+        <a href="#esprit" class="hover:text-[var(--text-primary)]">Savoir-Faire</a>
+        <a href="#avis" class="hover:text-[var(--text-primary)]">Avis</a>
+        <a href="#infos" class="hover:text-[var(--text-primary)]">Infos</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Changer de thème">
+          <span class="theme-icon-light" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon-dark" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <button type="button" command="show-modal" commandfor="booking-dialog" class="min-h-11 whitespace-nowrap rounded-full bg-[#3f6212] px-4 py-2 text-xs font-semibold tracking-wider uppercase text-white hover:opacity-90">
+          Réserver
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Éditorial Chaleureux -->
+    <section class="py-16 sm:py-24">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+        <div class="min-w-0 lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-medium text-[#b45309]">
+            Cuisine de Saison &amp; Feu de Bois · Aix-en-Provence
+          </span>
+          <h1 class="font-display mt-5 text-4xl leading-[1.08] font-semibold tracking-tight text-[var(--text-primary)] sm:text-6xl">
+            Une table vivante au rythme des <span class="italic text-[#3f6212]">récoltes</span> provençales.
+          </h1>
+          <p class="mt-5 max-w-[60ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+            Chaque matin, notre carte s'écrit avec les maraîchers du Luberon, la pêche de Méditerranée et les braises d'olivier.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button type="button" command="show-modal" commandfor="booking-dialog" class="min-h-11 rounded-full bg-[#3f6212] px-6 py-3 text-sm font-semibold text-white hover:opacity-90">
+              Réserver une Table
+            </button>
+            <a href="#carte" class="btn-interactive inline-flex min-h-11 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] hover:opacity-90">
+              Découvrir la Carte
+            </a>
+          </div>
+        </div>
+
+        <!-- Carte Atmosphérique du Jour (Zéro image cassée) -->
+        <div class="min-w-0 lg:col-span-5">
+          <div class="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-7 shadow-sm">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4 text-xs font-semibold tracking-widest uppercase text-[var(--text-muted)]">
+              <span>Service du Jour</span>
+              <span class="text-[#3f6212]">Ouvert Midi &amp; Soir</span>
+            </div>
+            <div class="my-6">
+              <p class="text-xs font-semibold tracking-widest uppercase text-[#b45309]">Plat Signature du Marché</p>
+              <p class="font-display mt-2 text-2xl italic text-[var(--text-primary)]">
+                Loup de ligne rôti au fenouil sauvage, vierge d'agrumes &amp; polenta crémeuse
+              </p>
+            </div>
+            <div class="space-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-secondary)]">
+              <p><strong class="text-[var(--text-primary)]">Horaires :</strong> Mar – Dim · 12h15–14h00 &amp; 19h30–22h00</p>
+              <p><strong class="text-[var(--text-primary)]">Adresse :</strong> 14 Rue des Cordeliers, 13100 Aix-en-Provence</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bandeau Preuve Sociale -->
+    <section aria-label="Distinctions et chiffres" class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 text-center text-xs font-semibold text-[var(--text-secondary)] sm:grid-cols-4 sm:px-6">
+        <div><span class="text-[#b45309]">★</span> 4.9 / 5 (640+ avis)</div>
+        <div><span class="text-[#3f6212]">✦</span> Table Remarquable 2026</div>
+        <div><span class="text-[#3f6212]">✦</span> Producteurs &lt; 40 km</div>
+        <div><span class="text-[#b45309]">✦</span> Cave Vivante 120 Réf.</div>
+      </div>
+    </section>
+
+    <!-- La Carte de Saison (Filtrable avec View Transitions) -->
+    <section id="carte" class="py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#b45309]">Menu de Saison</p>
+            <h2 class="font-display mt-2 text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
+              La Carte du Moment
+            </h2>
+          </div>
+
+          <div role="group" aria-label="Filtrer la carte" class="flex flex-wrap gap-2">
+            <button type="button" data-menu-filter="all" aria-pressed="true" class="rounded-full border border-[var(--border-strong)] bg-[var(--text-primary)] px-4 py-1.5 text-xs font-semibold text-[var(--bg-page)]">Tout (6)</button>
+            <button type="button" data-menu-filter="midi" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">Midi</button>
+            <button type="button" data-menu-filter="diner" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">Dîner</button>
+            <button type="button" data-menu-filter="vins" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">Vins Naturels</button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <article data-menu-cat="midi" style="view-transition-name: menu-1" class="menu-item rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">Formule du Marché (Entrée + Plat)</h3>
+              <span class="font-semibold text-[#3f6212]">28 €</span>
+            </div>
+            <p class="mt-2 max-w-[60ch] text-sm text-[var(--text-secondary)]">
+              Velouté de courge rôtie aux noisettes, suivi d'une pièce du boucher ou filet de dorade, jus corsé aux herbes.
+            </p>
+            <span class="mt-3 inline-block rounded-full bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">Midi · Mar – Ven</span>
+          </article>
+
+          <article data-menu-cat="midi" style="view-transition-name: menu-2" class="menu-item rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">Asperges Vertes &amp; Stracciatella</h3>
+              <span class="font-semibold text-[#3f6212]">19 €</span>
+            </div>
+            <p class="mt-2 max-w-[60ch] text-sm text-[var(--text-secondary)]">
+              Cuites sur braise d'olivier, huile d'olive AOP des Baux, poutargue râpée et citron confit.
+            </p>
+            <span class="mt-3 inline-block rounded-full bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">Midi · Végétarien possible</span>
+          </article>
+
+          <article data-menu-cat="diner" style="view-transition-name: menu-3" class="menu-item rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">Loup de Ligne Rôti au Fenouil</h3>
+              <span class="font-semibold text-[#3f6212]">34 €</span>
+            </div>
+            <p class="mt-2 max-w-[60ch] text-sm text-[var(--text-secondary)]">
+              Pêche locale de Carry-le-Rouet, polenta blanche crémeuse au parmesan 24 mois et vierge d'agrumes.
+            </p>
+            <span class="mt-3 inline-block rounded-full bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">Dîner · Signature</span>
+          </article>
+
+          <article data-menu-cat="diner" style="view-transition-name: menu-4" class="menu-item rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">Épaule d'Agneau de Sisteron 7 Heures</h3>
+              <span class="font-semibold text-[#3f6212]">36 €</span>
+            </div>
+            <p class="mt-2 max-w-[60ch] text-sm text-[var(--text-secondary)]">
+              Confite à la sarriette, mousseline de panais fumé et carottes fanes glacées au miel de lavande.
+            </p>
+            <span class="mt-3 inline-block rounded-full bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">Dîner · Terroir</span>
+          </article>
+
+          <article data-menu-cat="vins" style="view-transition-name: menu-5" class="menu-item rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">Domaine Les Terres Blanches (Blanc)</h3>
+              <span class="font-semibold text-[#b45309]">46 €</span>
+            </div>
+            <p class="mt-2 max-w-[60ch] text-sm text-[var(--text-secondary)]">
+              Coteaux d'Aix-en-Provence biodynamique, élevage en amphore de grès, finale saline et agrumes.
+            </p>
+            <span class="mt-3 inline-block rounded-full bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">Vin Naturel · 75 cl</span>
+          </article>
+
+          <article data-menu-cat="vins" style="view-transition-name: menu-6" class="menu-item rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">Clos de la Garrigue (Rouge)</h3>
+              <span class="font-semibold text-[#b45309]">52 €</span>
+            </div>
+            <p class="mt-2 max-w-[60ch] text-sm text-[var(--text-secondary)]">
+              Grenache &amp; Syrah sans sulfites ajoutés, notes de mûre sauvage, poivre noir et thym.
+            </p>
+            <span class="mt-3 inline-block rounded-full bg-[var(--bg-page)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">Vin Naturel · 75 cl</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Savoir-Faire & Privatisation -->
+    <section id="esprit" class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-20">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
+        <div class="reveal-on-scroll min-w-0 lg:col-span-7">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#b45309]">Savoir-Faire</p>
+          <h2 class="font-display mt-2 text-3xl font-semibold text-[var(--text-primary)]">
+            Circuit court, zéro congélateur, pain au levain maison.
+          </h2>
+          <p class="mt-4 max-w-[60ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+            Notre cuisine travaille en direct avec 14 fermes et artisans de Provence. Le pain est pétri chaque matin avec des farines anciennes moulues sur pierre, et nos sauces réduisent 12 heures sur le coin du fourneau.
+          </p>
+        </div>
+
+        <div class="reveal-on-scroll min-w-0 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-page)] p-7 lg:col-span-5" style="--reveal-delay: 80ms">
+          <p class="text-xs font-semibold tracking-widest uppercase text-[#3f6212]">Privatisation</p>
+          <h3 class="font-display mt-2 text-2xl font-semibold text-[var(--text-primary)]">Salon Privé (18 couverts)</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">
+            Dîners d'équipe, anniversaires ou dégustations accord mets &amp; vins avec menu sur-mesure.
+          </p>
+          <button type="button" command="show-modal" commandfor="booking-dialog" class="mt-6 min-h-11 w-full rounded-full border border-[var(--border-strong)] py-2.5 text-xs font-semibold tracking-wider uppercase text-[var(--text-primary)] hover:bg-[var(--bg-surface)]">
+            Demander une Privatisation
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avis Clients -->
+    <section id="avis" class="py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="font-display text-center text-3xl font-semibold text-[var(--text-primary)]">Ce qu'en disent nos hôtes</h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <article class="reveal-on-scroll rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <p class="text-xs text-[#b45309]">★★★★★</p>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">“Le loup au fenouil est inoubliable et les conseils du sommelier sur les vins nature étaient parfaits.”</p>
+            <p class="mt-4 text-xs font-semibold text-[var(--text-primary)]">Camille M. · Guide Local</p>
+          </article>
+          <article class="reveal-on-scroll rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6" style="--reveal-delay: 80ms">
+            <p class="text-xs text-[#b45309]">★★★★★</p>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">“Nous avons privatisé le salon pour 14 personnes : accueil chaleureux, zéro fausse note du début à la fin.”</p>
+            <p class="mt-4 text-xs font-semibold text-[var(--text-primary)]">Julien D. · Aix-en-Provence</p>
+          </article>
+          <article class="reveal-on-scroll rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6" style="--reveal-delay: 160ms">
+            <p class="text-xs text-[#b45309]">★★★★★</p>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">“Formule midi généreuse et d'une finesse rare à ce prix. Meilleure adresse du centre historique.”</p>
+            <p class="mt-4 text-xs font-semibold text-[var(--text-primary)]">Sophie R. · Marseille</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infos Pratiques & FAQ (<details>) -->
+    <section id="infos" class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="font-display text-center text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">Questions Pratiques</h2>
+        <div class="mt-8 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-6">
+          <details class="py-4" open>
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm font-semibold text-[var(--text-primary)]">
+              <span>Proposez-vous des options végétariennes ou sans allergènes ?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              Oui, deux plats végétariens figurent en permanence à la carte et toute allergie signalée à la réservation est adaptée en cuisine.
+            </p>
+          </details>
+          <details class="py-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm font-semibold text-[var(--text-primary)]">
+              <span>Avez-vous une terrasse et un parking à proximité ?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              Notre cour intérieure ombragée de 20 places est ouverte d'avril à octobre. Le parking Pasteur se trouve à 3 minutes à pied.
+            </p>
+          </details>
+        </div>
+
+        <!-- CTA Final -->
+        <div class="mt-12 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-page)] p-8 text-center">
+          <h3 class="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">Réserver votre table en 30 secondes</h3>
+          <p class="mx-auto mt-2 max-w-[54ch] text-sm text-[var(--text-secondary)]">Confirmation immédiate par SMS pour le déjeuner ou le dîner.</p>
+          <button type="button" command="show-modal" commandfor="booking-dialog" class="mt-6 min-h-11 rounded-full bg-[#3f6212] px-7 py-3 text-sm font-semibold text-white hover:opacity-90">
+            Réserver maintenant
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border-subtle)] py-10 text-center text-xs text-[var(--text-muted)]">
+    &copy; 2026 Maison Solaire · 14 Rue des Cordeliers, Aix-en-Provence · 04 42 00 00 00
+  </footer>
+
+  <!-- Modale Native <dialog> Réservation de Table -->
+  <dialog id="booking-dialog" closedby="any" aria-labelledby="booking-title" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl p-6 sm:p-7">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 id="booking-title" class="font-display text-2xl font-semibold text-[var(--text-primary)]">Réserver une table</h1>
+        <p class="mt-1 text-xs text-[var(--text-secondary)]">Maison Solaire · Aix-en-Provence</p>
+      </div>
+      <button type="button" command="close" commandfor="booking-dialog" class="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]" aria-label="Fermer">✕</button>
+    </div>
+
+    <form id="booking-form" class="mt-5 space-y-4">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label for="book-date" class="block text-xs font-semibold text-[var(--text-secondary)]">Date</label>
+          <input id="book-date" type="date" required class="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[#3f6212] focus:outline-none">
+        </div>
+        <div>
+          <label for="book-guests" class="block text-xs font-semibold text-[var(--text-secondary)]">Couverts</label>
+          <select id="book-guests" class="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[#3f6212] focus:outline-none">
+            <option>2 couverts</option>
+            <option>3 couverts</option>
+            <option>4 couverts</option>
+            <option>6 couverts</option>
+            <option>8 couverts (Groupe)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="book-service" class="block text-xs font-semibold text-[var(--text-secondary)]">Service</label>
+        <select id="book-service" class="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[#3f6212] focus:outline-none">
+          <option>Déjeuner (12h15 – 14h00)</option>
+          <option>Dîner (19h30 – 22h00)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="book-name" class="block text-xs font-semibold text-[var(--text-secondary)]">Nom complet</label>
+        <input id="book-name" type="text" required autofocus maxlength="80" autocomplete="name" placeholder="Marie Fabre" class="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[#3f6212] focus:outline-none">
+      </div>
+
+      <div>
+        <label for="book-tel" class="block text-xs font-semibold text-[var(--text-secondary)]">Téléphone</label>
+        <input id="book-tel" type="tel" required maxlength="24" autocomplete="tel" placeholder="06 12 34 56 78" class="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[#3f6212] focus:outline-none">
+      </div>
+
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" command="close" commandfor="booking-dialog" class="rounded-full border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)]">Annuler</button>
+        <button type="submit" class="rounded-full bg-[#3f6212] px-5 py-2 text-xs font-semibold text-white hover:opacity-90">Confirmer</button>
+      </div>
+    </form>
+
+    <div id="booking-success" class="mt-5 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
+      <p class="font-display text-xl font-semibold text-[#3f6212]">Table réservée !</p>
+      <p id="booking-summary" class="mt-2 text-xs font-medium text-[var(--text-primary)]"></p>
+      <button type="button" command="close" commandfor="booking-dialog" class="mt-4 rounded-full bg-[#3f6212] px-4 py-1.5 text-xs font-semibold text-white">Fermer</button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

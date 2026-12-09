@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VortexAPI — Sub-15ms Edge Inference &amp; Webhook Gateway</title>
+  <meta name="description" content="Developer-first API gateway with multi-region edge caching, idempotent webhooks, and real-time OpenTelemetry traces.">
+
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/25 selection:text-emerald-500">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
+    Skip to content
+  </a>
+
+  <!-- Technical 1px Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#" class="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono-code text-sm font-semibold text-[var(--text-primary)]">
+        <span class="inline-block h-2.5 w-2.5 rounded-xs bg-emerald-500"></span>
+        <span>vortex.dev</span>
+        <span class="hidden rounded border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)] sm:inline">v3.2</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-6 text-xs font-medium text-[var(--text-secondary)] md:flex">
+        <a href="#sdk" class="hover:text-[var(--text-primary)]">SDKs</a>
+        <a href="#architecture" class="hover:text-[var(--text-primary)]">Architecture</a>
+        <a href="#benchmarks" class="hover:text-[var(--text-primary)]">Benchmarks</a>
+        <a href="#estimator" class="hover:text-[var(--text-primary)]">Estimator</a>
+        <a href="#faq" class="hover:text-[var(--text-primary)]">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]" aria-label="Toggle color theme">
+          <span class="theme-icon-light" aria-hidden="true">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon-dark" aria-hidden="true">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <button type="button" command="show-modal" commandfor="key-dialog" class="whitespace-nowrap rounded-md bg-[var(--text-primary)] px-3.5 py-1.5 font-mono-code text-xs font-semibold text-[var(--bg-page)] hover:opacity-90">
+          Get API Key
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero + Live Code Playground -->
+    <section id="sdk" class="tech-grid-bg border-b border-[var(--border-subtle)] py-16 sm:py-24">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+        <div class="min-w-0 lg:col-span-6">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono-code text-[11px] font-medium text-emerald-500">
+            <span>99.995% UPTIME</span>
+            <span>·</span>
+            <span>P99 14ms GLOBAL</span>
+          </div>
+
+          <h1 class="text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            The edge API gateway built for speed-obsessed teams.
+          </h1>
+          <p class="mt-4 max-w-[62ch] text-base leading-relaxed text-[var(--text-secondary)]">
+            Authenticate, rate-limit, cache, and stream webhooks across 42 edge PoPs with a single drop-in SDK and zero YAML boilerplate.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <button type="button" command="show-modal" commandfor="key-dialog" class="min-h-11 rounded-md bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500">
+              Create Sandbox Key
+            </button>
+            <a href="#estimator" class="btn-interactive inline-flex min-h-11 items-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 font-mono-code text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-code)]">
+              npm i @vortex/sdk
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Code Block with Tabs & Copy -->
+        <div class="min-w-0 lg:col-span-6">
+          <div class="overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-code)] shadow-xl">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3">
+              <div role="tablist" aria-label="SDK language" class="flex gap-1">
+                <button type="button" role="tab" aria-selected="true" data-code-tab="ts" class="border-b-2 border-emerald-500 px-3 py-2.5 font-mono-code text-xs font-medium text-[var(--text-primary)]">
+                  TypeScript
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-code-tab="py" class="border-b-2 border-transparent px-3 py-2.5 font-mono-code text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                  Python
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-code-tab="curl" class="border-b-2 border-transparent px-3 py-2.5 font-mono-code text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                  cURL
+                </button>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="hidden font-mono-code text-[10px] text-emerald-500 sm:inline">200 OK · 12ms · edge-cdg1</span>
+                <button id="copy-code-btn" type="button" class="rounded border border-[var(--border-subtle)] px-2.5 py-1 font-mono-code text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 font-mono-code text-xs leading-relaxed text-[var(--text-primary)] overflow-x-auto">
+              <pre data-code-panel="ts"><code><span class="text-emerald-500">import</span> { Vortex } <span class="text-emerald-500">from</span> "@vortex/sdk";
+
+<span class="text-emerald-500">const</span> client = <span class="text-emerald-500">new</span> Vortex({ apiKey: process.env.VORTEX_KEY });
+
+<span class="text-emerald-500">const</span> res = <span class="text-emerald-500">await</span> client.events.dispatch({
+  topic: "invoice.paid",
+  idempotencyKey: "inv_99421",
+  ttlSeconds: 3600,
+});</code></pre>
+
+              <pre data-code-panel="py" class="hidden"><code><span class="text-emerald-500">from</span> vortex_sdk <span class="text-emerald-500">import</span> Vortex
+
+client = Vortex(api_key=os.environ["VORTEX_KEY"])
+
+res = client.events.dispatch(
+    topic="invoice.paid",
+    idempotency_key="inv_99421",
+    ttl_seconds=3600,
+)</code></pre>
+
+              <pre data-code-panel="curl" class="hidden"><code>curl -X POST https://edge.vortex.dev/v3/events \
+  -H "Authorization: Bearer $VORTEX_KEY" \
+  -H "Idempotency-Key: inv_99421" \
+  -d '{"topic":"invoice.paid","ttlSeconds":3600}'</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surgical 1px Technical Grid Features -->
+    <section id="architecture" class="border-b border-[var(--border-subtle)]">
+      <div class="mx-auto grid max-w-6xl divide-y divide-[var(--border-subtle)] border-x border-[var(--border-subtle)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div class="grid-cell reveal-on-scroll p-7" style="--reveal-delay: 0ms">
+          <p class="font-mono-code text-xs text-emerald-500">01 / EDGE CACHE</p>
+          <h2 class="mt-3 text-lg font-semibold text-[var(--text-primary)]">Stale-While-Revalidate</h2>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">Serve cached JSON responses in 12ms while revalidating origin state asynchronously in the background.</p>
+        </div>
+        <div class="grid-cell reveal-on-scroll p-7" style="--reveal-delay: 80ms">
+          <p class="font-mono-code text-xs text-emerald-500">02 / RELIABILITY</p>
+          <h2 class="mt-3 text-lg font-semibold text-[var(--text-primary)]">Idempotent Retries</h2>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">Built-in exponential backoff, dead-letter queues, and cryptographic HMAC webhook signatures.</p>
+        </div>
+        <div class="grid-cell reveal-on-scroll p-7" style="--reveal-delay: 160ms">
+          <p class="font-mono-code text-xs text-emerald-500">03 / TELEMETRY</p>
+          <h2 class="mt-3 text-lg font-semibold text-[var(--text-primary)]">Native OpenTelemetry</h2>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">Stream structured traces directly to Datadog, Grafana, or Honeycomb with zero agent overhead.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edge Latency Benchmarks & Social Proof -->
+    <section id="benchmarks" class="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+        <div class="reveal-on-scroll lg:col-span-7">
+          <p class="font-mono-code text-xs text-emerald-500">GLOBAL P99 LATENCY BENCHMARKS</p>
+          <h2 class="mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">Engineered to beat regional proxies by 8x</h2>
+          <div class="mt-7 space-y-5">
+            <div>
+              <div class="mb-1.5 flex items-center justify-between font-mono-code text-xs">
+                <span class="font-semibold text-[var(--text-primary)]">VortexAPI Global Edge (42 PoPs)</span>
+                <span class="font-bold text-emerald-500">12 ms P99</span>
+              </div>
+              <div class="h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-code)]">
+                <div class="h-full w-[12%] rounded-full bg-emerald-500"></div>
+              </div>
+            </div>
+            <div>
+              <div class="mb-1.5 flex items-center justify-between font-mono-code text-xs text-[var(--text-secondary)]">
+                <span>Regional Cloud API Gateway</span>
+                <span>94 ms P99</span>
+              </div>
+              <div class="h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-code)]">
+                <div class="h-full w-[58%] rounded-full bg-[var(--border-strong)]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="mb-1.5 flex items-center justify-between font-mono-code text-xs text-[var(--text-secondary)]">
+                <span>Legacy Monolith Proxy</span>
+                <span>158 ms P99</span>
+              </div>
+              <div class="h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-code)]">
+                <div class="h-full w-[92%] rounded-full bg-[var(--border-strong)]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-on-scroll space-y-4 lg:col-span-5" style="--reveal-delay: 90ms">
+          <article class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-5">
+            <p class="max-w-[55ch] text-sm leading-relaxed text-[var(--text-primary)]">
+              “Cut webhook P99 latency from 140ms to 13ms in one afternoon without touching our Kubernetes ingress.”
+            </p>
+            <p class="mt-3 font-mono-code text-xs text-[var(--text-muted)]">Marcus Vance · Principal Infra Eng @ FinchPay</p>
+          </article>
+          <article class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-5">
+            <p class="max-w-[55ch] text-sm leading-relaxed text-[var(--text-primary)]">
+              “Zero dropped Stripe webhooks across 80M monthly events. The idempotency layer is rock solid.”
+            </p>
+            <p class="mt-3 font-mono-code text-xs text-[var(--text-muted)]">Sora Takahashi · CTO @ MeshDB</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Volume Estimator -->
+    <section id="estimator" class="py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="reveal-on-scroll rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-7 sm:p-9">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p class="font-mono-code text-xs text-emerald-500">
+                TRANSPARENT PRICING
+                <span id="tier-badge" class="ml-2 rounded bg-emerald-500/15 px-2 py-0.5 font-mono-code text-[10px] font-semibold text-emerald-500">FREE TIER</span>
+              </p>
+              <h2 class="mt-1 text-2xl font-bold text-[var(--text-primary)]">Estimate monthly volume</h2>
+            </div>
+            <div class="text-left sm:text-right">
+              <p id="cost-display" class="font-mono-code text-3xl font-bold text-[var(--text-primary)]">$0/mo</p>
+              <p id="req-display" class="font-mono-code text-xs text-[var(--text-muted)]">1M req / mo</p>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <label for="req-range" class="sr-only">Monthly requests in millions</label>
+            <input id="req-range" type="range" min="1" max="50" value="1" class="w-full cursor-pointer">
+            <div class="mt-2 flex justify-between font-mono-code text-[11px] text-[var(--text-muted)]">
+              <span>1M (Free)</span>
+              <span>25M</span>
+              <span>50M+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical FAQ (<details>) -->
+    <section id="faq" class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <p class="text-center font-mono-code text-xs text-emerald-500">TECHNICAL FAQ</p>
+        <h2 class="mt-2 text-center text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">Architecture &amp; reliability answers</h2>
+        <div class="mt-8 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-5">
+          <details class="py-4" open>
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left font-mono-code text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
+              <span>Can we deploy VortexAPI inside our own AWS/GCP VPC?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              Yes. Enterprise Scale supports hybrid data-plane workers inside your private VPC with zero payload logging to our control plane.
+            </p>
+          </details>
+          <details class="py-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left font-mono-code text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
+              <span>How does idempotency &amp; automatic retry work?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              Every request with an <code class="font-mono-code text-xs">Idempotency-Key</code> is deduplicated via SHA-256 up to 72h, paired with exponential backoff and a dead-letter queue.
+            </p>
+          </details>
+          <details class="py-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left font-mono-code text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
+              <span>What happens if I exceed the 1M free tier?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              We send soft webhook and email alerts at 80% and 100% — traffic is never hard-dropped unless you configure an explicit spend cap.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Technical CTA Banner -->
+    <section class="tech-grid-bg border-t border-[var(--border-subtle)] py-16">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Deploy your first edge route in under 60 seconds.
+        </h2>
+        <p class="mx-auto mt-3 max-w-[56ch] text-sm text-[var(--text-secondary)] sm:text-base">
+          Start with 1,000,000 free monthly requests across all 42 global PoPs.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" command="show-modal" commandfor="key-dialog" class="min-h-11 rounded-md bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500">
+            Generate Free Sandbox Key
+          </button>
+          <span class="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono-code text-xs text-[var(--text-secondary)]">
+            npx create-vortex-app@latest
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border-subtle)] py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 font-mono-code text-xs text-[var(--text-muted)] sm:flex-row sm:px-6">
+      <p>&copy; 2026 VortexAPI Inc.</p>
+      <p>Status: <span class="text-emerald-500">All 42 PoPs Operational</span></p>
+    </div>
+  </footer>
+
+  <!-- Sandbox API Key <dialog> -->
+  <dialog id="key-dialog" closedby="any" aria-labelledby="key-dialog-title" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg p-6">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 id="key-dialog-title" class="font-mono-code text-base font-semibold text-[var(--text-primary)]">Generate Sandbox Key</h1>
+        <p class="mt-1 text-xs text-[var(--text-secondary)]">Instant 1M free monthly requests. No card required.</p>
+      </div>
+      <button type="button" command="close" commandfor="key-dialog" class="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]" aria-label="Close">✕</button>
+    </div>
+
+    <form id="key-form" class="mt-5 space-y-4">
+      <div>
+        <label for="dev-email" class="block font-mono-code text-xs text-[var(--text-secondary)]">Developer Email</label>
+        <input id="dev-email" type="email" required autofocus maxlength="120" placeholder="dev@company.io" class="mt-1.5 w-full rounded border border-[var(--border-strong)] bg-[var(--bg-code)] px-3 py-2 font-mono-code text-xs text-[var(--text-primary)] focus:border-emerald-500 focus:outline-none">
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" command="close" commandfor="key-dialog" class="rounded border border-[var(--border-strong)] px-3.5 py-1.5 font-mono-code text-xs text-[var(--text-secondary)]">Cancel</button>
+        <button type="submit" class="rounded bg-emerald-600 px-4 py-1.5 font-mono-code text-xs font-semibold text-white hover:bg-emerald-500">Issue Key</button>
+      </div>
+    </form>
+
+    <div id="key-result" class="mt-5 hidden rounded border border-emerald-500/30 bg-emerald-500/10 p-4">
+      <p class="font-mono-code text-xs font-semibold text-emerald-500">Sandbox Key Issued:</p>
+      <div class="mt-2 flex items-center justify-between gap-2 rounded bg-[var(--bg-code)] p-2">
+        <code id="sandbox-key-val" class="font-mono-code text-xs text-[var(--text-primary)]">vx_test_••••_e10b7d33</code>
+        <button id="copy-key-btn" type="button" class="rounded border border-[var(--border-strong)] px-2 py-1 font-mono-code text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Copy</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

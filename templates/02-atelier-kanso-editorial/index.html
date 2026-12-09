@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Kanso — Digital Architecture &amp; Brand Systems</title>
+  <meta name="description" content="Independent design & engineering studio crafting editorial websites, interactive brand systems, and high-craft digital products.">
+
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+
+  <meta property="og:title" content="Atelier Kanso — Digital Architecture & Brand Systems">
+  <meta property="og:description" content="Editorial creative studio template built with Instrument Serif, Space Grotesk, and Tailwind CSS v4.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+</head>
+<body class="min-h-screen antialiased selection:bg-[#c2410c] selection:text-white">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[#c2410c] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+    Skip to content
+  </a>
+
+  <!-- Minimalist Editorial Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#" class="flex shrink-0 items-baseline gap-2 whitespace-nowrap text-base font-semibold tracking-tight uppercase text-[var(--text-primary)]">
+        <span>Atelier Kanso</span>
+        <span class="font-editorial hidden text-lg italic lowercase text-[#c2410c] sm:inline">paris · tokyo</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-8 text-xs font-medium tracking-widest uppercase text-[var(--text-secondary)] md:flex">
+        <a href="#work" class="transition-colors hover:text-[var(--text-primary)]">Selected Work</a>
+        <a href="#practice" class="transition-colors hover:text-[var(--text-primary)]">Practice</a>
+        <a href="#recognition" class="transition-colors hover:text-[var(--text-primary)]">Recognition</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]" aria-label="Toggle color theme">
+          <span class="theme-icon-light" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="theme-icon-dark" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" command="show-modal" commandfor="inquiry-dialog" class="min-h-11 whitespace-nowrap rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[var(--bg-page)] transition-opacity hover:opacity-85">
+          Start a Project
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Asymmetric Editorial Hero -->
+    <section class="mx-auto max-w-7xl px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <p class="editorial-line mb-5 text-xs font-semibold tracking-[0.2em] uppercase text-[#c2410c]" style="--delay: 0ms">
+            Independent Design &amp; Creative Tech — Est. 2021
+          </p>
+          <h1 class="editorial-line text-5xl leading-[0.98] font-medium tracking-tight text-[var(--text-primary)] sm:text-7xl lg:text-[5.5rem]" style="--delay: 100ms">
+            We shape <span class="font-editorial italic font-normal">memorable</span> digital flagships for cultural &amp; tech brands.
+          </h1>
+        </div>
+
+        <div class="editorial-line border-l border-[var(--border-strong)] pl-6 lg:col-span-4" style="--delay: 180ms">
+          <p class="max-w-[60ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+            Combining Swiss typographic rigor, tactile web motion, and zero-bloat front-end engineering. Currently booking Q1–Q2 commissions.
+          </p>
+          <div class="mt-6 flex items-center gap-4">
+            <a href="#work" class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[var(--text-primary)] underline decoration-[#c2410c] underline-offset-8 hover:text-[#c2410c]">
+              <span>Explore Index</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Visual Composition (Pure CSS Architectural Grid) -->
+      <div class="reveal-on-scroll mt-16 grid gap-4 sm:grid-cols-12">
+        <div class="flex min-h-[280px] flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:col-span-7 sm:min-h-[360px]">
+          <div class="flex items-center justify-between text-xs tracking-widest uppercase text-[var(--text-muted)]">
+            <span>00 / Manifesto</span>
+            <span>48.8566° N, 2.3522° E</span>
+          </div>
+          <div>
+            <p class="font-editorial text-4xl leading-tight italic text-[var(--text-primary)] sm:text-5xl">
+              “Simplicity is about subtracting the obvious and adding the meaningful.”
+            </p>
+            <p class="mt-4 text-xs font-medium tracking-wider uppercase text-[var(--text-secondary)]">
+              — 14x Awwwards &amp; FWA Nominee Studio
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between border border-[var(--border-subtle)] bg-[#141413] p-7 text-[#f3f1ec] sm:col-span-5">
+          <div class="flex items-center justify-between text-xs tracking-widest uppercase text-[#a8a69e]">
+            <span>Availability</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> 2 Slots Open
+            </span>
+          </div>
+          <div class="my-8">
+            <p class="text-xs tracking-widest uppercase text-[#a8a69e]">Average Impact</p>
+            <p class="mt-2 font-editorial text-6xl italic text-white">+140%</p>
+            <p class="mt-2 text-sm text-[#a8a69e]">Qualified inbound leads within 60 days of relaunch.</p>
+          </div>
+          <button type="button" command="show-modal" commandfor="inquiry-dialog" class="min-h-11 w-full border border-white/25 py-3 text-xs font-semibold tracking-widest uppercase text-white transition-colors hover:bg-white hover:text-[#141413]">
+            Request Studio Deck
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Editorial Strip with WCAG Pause Control -->
+    <section aria-label="Studio capabilities ticker" class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-3.5">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        <div id="marquee-wrap" class="marquee-wrap flex-1 overflow-hidden">
+          <div class="marquee-track items-center text-sm font-medium tracking-wider uppercase text-[var(--text-secondary)]">
+            <span>Brand Identity</span><span class="text-[#c2410c]">✦</span>
+            <span class="font-editorial text-lg italic lowercase">Art Direction</span><span class="text-[#c2410c]">✦</span>
+            <span>Interactive Web</span><span class="text-[#c2410c]">✦</span>
+            <span class="font-editorial text-lg italic lowercase">Design Systems</span><span class="text-[#c2410c]">✦</span>
+            <span>Creative Engineering</span><span class="text-[#c2410c]">✦</span>
+            <span>Brand Identity</span><span class="text-[#c2410c]">✦</span>
+            <span class="font-editorial text-lg italic lowercase">Art Direction</span><span class="text-[#c2410c]">✦</span>
+            <span>Interactive Web</span><span class="text-[#c2410c]">✦</span>
+            <span class="font-editorial text-lg italic lowercase">Design Systems</span><span class="text-[#c2410c]">✦</span>
+            <span>Creative Engineering</span>
+          </div>
+        </div>
+        <button id="marquee-pause-btn" type="button" class="shrink-0 border border-[var(--border-strong)] px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          Pause
+        </button>
+      </div>
+    </section>
+
+    <!-- Filterable Selected Work Index -->
+    <section id="work" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <div class="flex flex-col justify-between gap-6 border-b border-[var(--border-strong)] pb-6 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#c2410c]">01 / Selected Index</p>
+          <h2 class="mt-2 text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            Recent <span class="font-editorial italic font-normal">Case Studies</span>
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div role="group" aria-label="Filter case studies" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" aria-pressed="true" class="rounded-full border border-[var(--border-strong)] bg-[var(--text-primary)] px-4 py-1.5 text-xs font-medium text-[var(--bg-page)] transition-colors">
+            All (4)
+          </button>
+          <button type="button" data-filter="brand" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">
+            Brand &amp; Editorial
+          </button>
+          <button type="button" data-filter="product" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">
+            Digital Product
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Study Rows -->
+      <div class="divide-y divide-[var(--border-subtle)]">
+        <article data-category="brand" style="view-transition-name: kanso-work-1" class="work-row group grid gap-4 py-8 pl-3 transition-colors hover:bg-[var(--bg-surface)]/60 sm:grid-cols-12 sm:items-center sm:px-5">
+          <span class="font-mono text-xs text-[var(--text-muted)] sm:col-span-1">01</span>
+          <div class="work-title sm:col-span-5">
+            <h3 class="text-2xl font-medium text-[var(--text-primary)]">
+              Maison Vesper <span class="font-editorial italic text-[var(--text-secondary)]">— Architectural Ceramics</span>
+            </h3>
+            <span class="work-preview-pill mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+              <span class="h-2 w-2 rounded-full bg-[#b45309]"></span> Stoneware Grid · Custom Checkout
+            </span>
+          </div>
+          <p class="text-xs tracking-wider uppercase text-[var(--text-secondary)] sm:col-span-3">Art Direction · E-Commerce</p>
+          <div class="flex items-center justify-between sm:col-span-3 sm:justify-end sm:gap-6">
+            <span class="font-mono text-xs text-[var(--text-muted)]">2026</span>
+            <button type="button" data-case-id="vesper" class="min-h-10 px-2 text-xs font-semibold uppercase tracking-wider text-[#c2410c] group-hover:underline">
+              Case Study →
+            </button>
+          </div>
+        </article>
+
+        <article data-category="product" style="view-transition-name: kanso-work-2" class="work-row group grid gap-4 py-8 pl-3 transition-colors hover:bg-[var(--bg-surface)]/60 sm:grid-cols-12 sm:items-center sm:px-5">
+          <span class="font-mono text-xs text-[var(--text-muted)] sm:col-span-1">02</span>
+          <div class="work-title sm:col-span-5">
+            <h3 class="text-2xl font-medium text-[var(--text-primary)]">
+              Kinetix Audio <span class="font-editorial italic text-[var(--text-secondary)]">— Spatial Synth Hardware</span>
+            </h3>
+            <span class="work-preview-pill mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+              <span class="h-2 w-2 rounded-full bg-[#4f46e5]"></span> WebAudio Demo · Tactile Controls
+            </span>
+          </div>
+          <p class="text-xs tracking-wider uppercase text-[var(--text-secondary)] sm:col-span-3">Interactive Web · 3D Motion</p>
+          <div class="flex items-center justify-between sm:col-span-3 sm:justify-end sm:gap-6">
+            <span class="font-mono text-xs text-[var(--text-muted)]">2026</span>
+            <button type="button" data-case-id="kinetix" class="min-h-10 px-2 text-xs font-semibold uppercase tracking-wider text-[#c2410c] group-hover:underline">
+              Case Study →
+            </button>
+          </div>
+        </article>
+
+        <article data-category="brand" style="view-transition-name: kanso-work-3" class="work-row group grid gap-4 py-8 pl-3 transition-colors hover:bg-[var(--bg-surface)]/60 sm:grid-cols-12 sm:items-center sm:px-5">
+          <span class="font-mono text-xs text-[var(--text-muted)] sm:col-span-1">03</span>
+          <div class="work-title sm:col-span-5">
+            <h3 class="text-2xl font-medium text-[var(--text-primary)]">
+              Fondation Nord <span class="font-editorial italic text-[var(--text-secondary)]">— Contemporary Art Archive</span>
+            </h3>
+            <span class="work-preview-pill mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+              <span class="h-2 w-2 rounded-full bg-[#0f766e]"></span> 1,200+ Cataloged Works · Variable Type
+            </span>
+          </div>
+          <p class="text-xs tracking-wider uppercase text-[var(--text-secondary)] sm:col-span-3">Editorial System · Typography</p>
+          <div class="flex items-center justify-between sm:col-span-3 sm:justify-end sm:gap-6">
+            <span class="font-mono text-xs text-[var(--text-muted)]">2025</span>
+            <button type="button" data-case-id="nord" class="min-h-10 px-2 text-xs font-semibold uppercase tracking-wider text-[#c2410c] group-hover:underline">
+              Case Study →
+            </button>
+          </div>
+        </article>
+
+        <article data-category="product" style="view-transition-name: kanso-work-4" class="work-row group grid gap-4 py-8 pl-3 transition-colors hover:bg-[var(--bg-surface)]/60 sm:grid-cols-12 sm:items-center sm:px-5">
+          <span class="font-mono text-xs text-[var(--text-muted)] sm:col-span-1">04</span>
+          <div class="work-title sm:col-span-5">
+            <h3 class="text-2xl font-medium text-[var(--text-primary)]">
+              Meridian Capital <span class="font-editorial italic text-[var(--text-secondary)]">— Climate Venture Fund</span>
+            </h3>
+            <span class="work-preview-pill mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
+              <span class="h-2 w-2 rounded-full bg-[#15803d]"></span> Impact Metrics · Portfolio Index
+            </span>
+          </div>
+          <p class="text-xs tracking-wider uppercase text-[var(--text-secondary)] sm:col-span-3">Design System · Web Platform</p>
+          <div class="flex items-center justify-between sm:col-span-3 sm:justify-end sm:gap-6">
+            <span class="font-mono text-xs text-[var(--text-muted)]">2025</span>
+            <button type="button" data-case-id="meridian" class="min-h-10 px-2 text-xs font-semibold uppercase tracking-wider text-[#c2410c] group-hover:underline">
+              Case Study →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Practice & Recognition (Asymmetric 2-Column) -->
+    <section id="practice" class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-20 sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#c2410c]">02 / Practice</p>
+          <h2 class="mt-3 text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Small senior team, <span class="font-editorial italic font-normal">zero handoff friction.</span>
+          </h2>
+          <p class="mt-4 max-w-[60ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+            Every engagement is led directly by our founding art director and principal front-end engineer — from typography exploration to Lighthouse 100 deployment.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-3 lg:col-span-7">
+          <div class="reveal-on-scroll border border-[var(--border-subtle)] bg-[var(--bg-page)] p-6" style="--reveal-delay: 0ms">
+            <p class="font-editorial text-4xl italic text-[var(--text-primary)]">01</p>
+            <h3 class="mt-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">Editorial Direction</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">Bespoke typographic hierarchies, color systems, and art direction.</p>
+          </div>
+          <div class="reveal-on-scroll border border-[var(--border-subtle)] bg-[var(--bg-page)] p-6" style="--reveal-delay: 90ms">
+            <p class="font-editorial text-4xl italic text-[var(--text-primary)]">02</p>
+            <h3 class="mt-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">Creative Dev</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">Accessible CSS/JS motion, native top-layer UI, and sub-second loads.</p>
+          </div>
+          <div class="reveal-on-scroll border border-[var(--border-subtle)] bg-[var(--bg-page)] p-6" style="--reveal-delay: 180ms">
+            <p class="font-editorial text-4xl italic text-[var(--text-primary)]">03</p>
+            <h3 class="mt-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">Design Systems</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">Tokenized component libraries ready for your internal product team.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 03 / Recognition & Client Endorsement -->
+    <section id="recognition" class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div class="reveal-on-scroll lg:col-span-5">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#c2410c]">03 / Recognition</p>
+          <blockquote class="mt-4 font-editorial text-3xl leading-snug italic text-[var(--text-primary)] sm:text-4xl">
+            “Atelier Kanso transformed our digital flagship from a static catalog into our highest-converting gallery channel within six weeks.”
+          </blockquote>
+          <p class="mt-4 text-xs font-semibold tracking-widest uppercase text-[var(--text-secondary)]">
+            — Hélène Vesper, Founder @ Maison Vesper
+          </p>
+        </div>
+
+        <div class="reveal-on-scroll divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] lg:col-span-7" style="--reveal-delay: 80ms">
+          <div class="flex items-center justify-between gap-4 py-4">
+            <span class="text-sm font-medium text-[var(--text-primary)]">Awwwards — Site of the Day · Maison Vesper</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">2026</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-4">
+            <span class="text-sm font-medium text-[var(--text-primary)]">FWA of the Day — Kinetix Audio</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">2026</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-4">
+            <span class="text-sm font-medium text-[var(--text-primary)]">Type Directors Club — Certificate of Typographic Excellence</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">2025</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-4">
+            <span class="text-sm font-medium text-[var(--text-primary)]">CSS Design Awards — Best UI &amp; UX Innovation</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">2025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-[var(--border-subtle)] py-14">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-end sm:px-8">
+      <div>
+        <p class="font-editorial text-4xl italic text-[var(--text-primary)] sm:text-5xl">Let’s build something lasting.</p>
+        <p class="mt-3 text-xs tracking-widest uppercase text-[var(--text-muted)]">
+          hello@atelierkanso.studio · Paris / Tokyo
+        </p>
+      </div>
+      <div class="flex flex-col items-start gap-3 sm:items-end">
+        <button type="button" command="show-modal" commandfor="inquiry-dialog" class="min-h-11 rounded-full bg-[#c2410c] px-6 py-2.5 text-xs font-semibold tracking-widest uppercase text-white transition-opacity hover:opacity-90">
+          Book Discovery Call
+        </button>
+        <p class="text-xs text-[var(--text-muted)]">&copy; 2026 Atelier Kanso. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Case Study Reader <dialog> -->
+  <dialog id="case-dialog" closedby="any" aria-labelledby="case-dialog-title" class="m-auto w-[calc(100%-2rem)] max-w-2xl overflow-hidden p-0">
+    <div id="case-visual-banner" class="flex min-h-36 flex-col justify-between p-6 text-white sm:p-8" style="background: linear-gradient(135deg, #b45309, #1c1917);">
+      <div class="flex items-center justify-between gap-4">
+        <span id="case-meta" class="font-mono text-xs tracking-widest uppercase opacity-90">2026 · Art Direction</span>
+        <button type="button" command="close" commandfor="case-dialog" class="min-h-9 min-w-9 rounded-full border border-white/30 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/15" aria-label="Close case study">
+          ✕
+        </button>
+      </div>
+      <h1 id="case-dialog-title" class="mt-4 font-editorial text-3xl italic sm:text-4xl">Maison Vesper</h1>
+    </div>
+
+    <div class="p-6 sm:p-8">
+      <div class="grid gap-6 sm:grid-cols-3">
+        <div>
+          <p class="text-[11px] font-semibold tracking-widest uppercase text-[#c2410c]">Challenge</p>
+          <p id="case-challenge" class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]"></p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-widest uppercase text-[#c2410c]">Craft &amp; System</p>
+          <p id="case-solution" class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]"></p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-widest uppercase text-[#c2410c]">Measured Impact</p>
+          <p id="case-impact" class="mt-2 font-editorial text-2xl italic text-[var(--text-primary)]"></p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] pt-5">
+        <button type="button" command="close" commandfor="case-dialog" class="min-h-10 border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          Close
+        </button>
+        <button id="case-inquire-btn" type="button" class="min-h-10 bg-[#c2410c] px-5 py-2 text-xs font-semibold tracking-wider uppercase text-white hover:opacity-90">
+          Commission Similar Project
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> Project Inquiry Modal -->
+  <dialog id="inquiry-dialog" closedby="any" aria-labelledby="inquiry-title" class="m-auto w-[calc(100%-2rem)] max-w-lg p-7 sm:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 id="inquiry-title" class="font-editorial text-3xl italic text-[var(--text-primary)]">Start a conversation</h1>
+        <p class="mt-1 text-xs tracking-wide text-[var(--text-secondary)]">Tell us about your timeline and scope. We reply within 24 hours.</p>
+      </div>
+      <button type="button" command="close" commandfor="inquiry-dialog" class="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]" aria-label="Close modal">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="inquiry-form" class="mt-6 space-y-4">
+      <div>
+        <label for="inq-name" class="block text-xs font-semibold tracking-wider uppercase text-[var(--text-secondary)]">Your Name</label>
+        <input id="inq-name" type="text" required autofocus maxlength="80" autocomplete="name" placeholder="Claire Laurent" class="mt-1.5 w-full border border-[var(--border-strong)] bg-transparent px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[#c2410c] focus:outline-none">
+      </div>
+      <div>
+        <label for="inq-email" class="block text-xs font-semibold tracking-wider uppercase text-[var(--text-secondary)]">Email</label>
+        <input id="inq-email" type="email" required maxlength="120" autocomplete="email" placeholder="claire@maisonvesper.com" class="mt-1.5 w-full border border-[var(--border-strong)] bg-transparent px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[#c2410c] focus:outline-none">
+      </div>
+      <div>
+        <label for="inq-scope" class="block text-xs font-semibold tracking-wider uppercase text-[var(--text-secondary)]">Project Brief</label>
+        <textarea id="inq-scope" rows="3" required maxlength="1000" placeholder="Brand identity + editorial website launch in Q2..." class="mt-1.5 w-full border border-[var(--border-strong)] bg-transparent px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[#c2410c] focus:outline-none"></textarea>
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" command="close" commandfor="inquiry-dialog" class="border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold tracking-wider uppercase text-[var(--text-secondary)]">
+          Cancel
+        </button>
+        <button type="submit" class="bg-[var(--text-primary)] px-5 py-2 text-xs font-semibold tracking-wider uppercase text-[var(--bg-page)]">
+          Send Brief
+        </button>
+      </div>
+    </form>
+
+    <div id="inquiry-success" class="mt-6 hidden border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
+      <p class="font-editorial text-2xl italic text-emerald-600">Thank you.</p>
+      <p class="mt-1 text-xs text-[var(--text-secondary)]">Your brief has been received. We’ll be in touch shortly.</p>
+      <button type="button" command="close" commandfor="inquiry-dialog" class="mt-4 bg-emerald-600 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white">
+        Close
+      </button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

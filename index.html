@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KansoCraft — Modèles de Sites Web Originaux (HTML + Tailwind CSS)</title>
+  <meta name="description" content="Templates HTML5 + Tailwind CSS v4 zéro-build, inspirés des meilleurs sites Awwwards. Déploiement en 30 secondes, mode sombre/clair adaptatif.">
+
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch (e) {}
+  </script>
+
+  <meta property="og:title" content="KansoCraft — 4 Modèles de Sites Web Originaux (HTML + Tailwind CSS)">
+  <meta property="og:description" content="Templates HTML5 + Tailwind CSS v4 zéro-build pour SaaS, Agence, DevTools et Commerce Local. Mode sombre/clair natif et headers CSP inclus.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "KansoCraft Website Templates",
+    "itemListElement": [
+      { "@type": "Product", "position": 1, "name": "PulseFlow AI — SaaS & AI Template", "offers": { "@type": "Offer", "price": "29", "priceCurrency": "EUR" } },
+      { "@type": "Product", "position": 2, "name": "Atelier Kanso — Editorial Studio Template", "offers": { "@type": "Offer", "price": "35", "priceCurrency": "EUR" } },
+      { "@type": "Product", "position": 3, "name": "VortexAPI — DevTools Template", "offers": { "@type": "Offer", "price": "39", "priceCurrency": "EUR" } },
+      { "@type": "Product", "position": 4, "name": "Maison Solaire — Local Business Template", "offers": { "@type": "Offer", "price": "29", "priceCurrency": "EUR" } },
+      { "@type": "Product", "position": 5, "name": "KansoCraft Full Bundle (4 Templates)", "offers": { "@type": "Offer", "price": "79", "priceCurrency": "EUR" } }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body class="min-h-screen antialiased">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
+    Aller au contenu principal
+  </a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-bold tracking-tight text-[var(--text-primary)]">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--text-primary)] text-xs font-extrabold text-[var(--bg-page)]">K</span>
+        <span>KansoCraft<span class="hidden text-indigo-500 sm:inline">.studio</span></span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center gap-7 text-sm font-medium text-[var(--text-secondary)] md:flex">
+        <a href="#templates" class="hover:text-[var(--text-primary)]">Templates</a>
+        <a href="#bundle" class="hover:text-[var(--text-primary)]">Bundle (-40%)</a>
+        <a href="#why" class="hover:text-[var(--text-primary)]">Architecture</a>
+        <a href="#faq" class="hover:text-[var(--text-primary)]">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Changer de thème">
+          <span class="theme-icon-light" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon-dark" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <a href="#bundle" class="btn-interactive whitespace-nowrap rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500 sm:px-4">
+          Pack Complet · 79 €
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Store Hero with Aurora Glow & Staggered Entry -->
+    <section class="store-aurora py-16 sm:py-24">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <span class="hero-stagger inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)]" style="--delay: 0ms">
+          <span class="live-pulse h-2 w-2 rounded-full bg-emerald-500"></span>
+          4 Templates Zéro-Build · HTML5 + Tailwind CSS v4 + Vanilla JS
+        </span>
+        <h1 class="hero-stagger mt-6 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-6xl" style="--delay: 80ms">
+          Des modèles de sites web <span class="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">originaux</span>, prêts à déployer en 30 secondes.
+        </h1>
+        <p class="hero-stagger mx-auto mt-5 max-w-[62ch] text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg" style="--delay: 160ms">
+          Zéro étape de compilation npm, mode sombre/clair natif sans flash, accessibilité WCAG 2.2 AA et direction artistique inspirée des meilleurs studios.
+        </p>
+        <div class="hero-stagger mt-8 flex flex-wrap justify-center gap-3" style="--delay: 240ms">
+          <a href="#templates" class="btn-interactive inline-flex min-h-11 items-center rounded-xl bg-[var(--text-primary)] px-6 py-3 text-sm font-semibold text-[var(--bg-page)] hover:opacity-90">
+            Voir les 4 Templates
+          </a>
+          <a href="#bundle" class="btn-interactive inline-flex min-h-11 items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+            Économiser 53 € avec le Bundle
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Trust & Proof Strip (E-Commerce Trust Signals) -->
+    <section aria-label="Garanties techniques" class="mb-14 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-5">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 text-center text-xs font-semibold text-[var(--text-secondary)] sm:grid-cols-4 sm:px-6">
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-emerald-500">✓</span>
+          <span>98–100 Lighthouse Perf</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-emerald-500">✓</span>
+          <span>WCAG 2.2 AA &amp; Clavier</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-emerald-500">✓</span>
+          <span>0 Dépendance npm (Zéro-Build)</span>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-emerald-500">✓</span>
+          <span>Headers CSP &amp; Anti-XSS Inclus</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Grid with View Transitions & Spotlight Cards -->
+    <section id="templates" class="pb-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <h2 class="text-2xl font-bold text-[var(--text-primary)]">Catalogue des Modèles</h2>
+          <div role="group" aria-label="Filtrer par niche" class="flex flex-wrap gap-2">
+            <button type="button" data-store-filter="all" aria-pressed="true" class="rounded-full border border-[var(--border-strong)] bg-[var(--text-primary)] px-4 py-1.5 text-xs font-medium text-[var(--bg-page)]">Tous (4)</button>
+            <button type="button" data-store-filter="saas" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">SaaS / IA</button>
+            <button type="button" data-store-filter="agency" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">Agence Éditoriale</button>
+            <button type="button" data-store-filter="devtools" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">DevTools / API</button>
+            <button type="button" data-store-filter="local" aria-pressed="false" class="rounded-full border border-[var(--border-strong)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">Commerce / Resto</button>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Card 1: PulseFlow AI -->
+          <article data-template-cat="saas" style="view-transition-name: store-card-1" class="store-card group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
+            <div>
+              <!-- Live Animated Mini-Mockup -->
+              <div class="mb-5 flex h-44 flex-col justify-between rounded-xl border border-indigo-500/20 bg-gradient-to-br from-indigo-500/15 via-violet-500/10 to-cyan-500/15 p-4">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-semibold text-white">SaaS / IA</span>
+                  <span class="inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-500">
+                    <span class="live-pulse h-1.5 w-1.5 rounded-full bg-emerald-500"></span> 99.4% pass
+                  </span>
+                </div>
+                <div class="space-y-2 rounded-lg border border-indigo-500/15 bg-[var(--bg-surface)]/80 p-2.5 backdrop-blur-sm">
+                  <div class="flex items-center justify-between text-[10px] font-semibold text-[var(--text-secondary)]">
+                    <span>Pipeline Latency</span>
+                    <span class="text-indigo-500">142 ms</span>
+                  </div>
+                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-indigo-500/15">
+                    <div class="bar-grow h-full w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500"></div>
+                  </div>
+                </div>
+                <p class="text-lg font-bold tracking-tight text-[var(--text-primary)]">PulseFlow.ai</p>
+              </div>
+
+              <div class="flex items-baseline justify-between">
+                <h3 class="text-lg font-bold text-[var(--text-primary)]">PulseFlow AI</h3>
+                <span class="text-lg font-extrabold text-indigo-500">29 €</span>
+              </div>
+              <p class="mt-2 text-sm text-[var(--text-secondary)]">
+                Landing page SaaS/IA avec Bento Grid, toggle Mensuel/Annuel, FAQ native et modale de démo.
+              </p>
+            </div>
+            <div class="mt-6 space-y-2">
+              <div class="flex gap-2">
+                <button type="button" data-preview-url="templates/01-pulseflow-saas-ai/index.html" data-preview-title="PulseFlow AI — SaaS &amp; IA" data-preview-buy-key="pulseflow" data-preview-buy-title="PulseFlow AI — SaaS Template" data-preview-buy-price="29 €" data-preview-buy-zip="dist/01-pulseflow-saas-ai.zip" class="flex-1 rounded-lg border border-[var(--border-strong)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+                  Aperçu Rapide
+                </button>
+                <a href="templates/01-pulseflow-saas-ai/index.html" target="_blank" rel="noopener noreferrer" class="btn-interactive inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Ouvrir PulseFlow AI dans un nouvel onglet">
+                  ↗
+                </a>
+              </div>
+              <button type="button" data-buy-key="pulseflow" data-buy-title="PulseFlow AI — SaaS Template" data-buy-price="29 €" data-buy-zip="dist/01-pulseflow-saas-ai.zip" class="w-full rounded-lg bg-indigo-600 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500">
+                Acheter · 29 €
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Atelier Kanso -->
+          <article data-template-cat="agency" style="view-transition-name: store-card-2" class="store-card group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
+            <div>
+              <div class="mb-5 flex h-44 flex-col justify-between rounded-xl border border-[#c2410c]/25 bg-[#f6f4ef] p-4 text-[#141413]">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-[#c2410c] px-2.5 py-0.5 text-[10px] font-semibold text-white">Awwwards Éditorial</span>
+                  <span class="font-mono text-[10px] text-[#78766f]">01 / INDEX</span>
+                </div>
+                <div class="border-y border-[#141413]/15 py-2.5">
+                  <p class="font-serif text-2xl italic leading-none">Selected Works</p>
+                  <p class="mt-1 text-[10px] tracking-widest uppercase text-[#52514c]">Brand · Direction · Dev</p>
+                </div>
+                <div class="flex items-center justify-between">
+                  <p class="font-serif text-xl italic">Atelier Kanso</p>
+                  <span class="text-xs font-bold text-[#c2410c] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between">
+                <h3 class="text-lg font-bold text-[var(--text-primary)]">Atelier Kanso</h3>
+                <span class="text-lg font-extrabold text-[#c2410c]">35 €</span>
+              </div>
+              <p class="mt-2 text-sm text-[var(--text-secondary)]">
+                Studio &amp; agence créative : mix Serif/Sans géant, index de projets filtrable et ticker accessible.
+              </p>
+            </div>
+            <div class="mt-6 space-y-2">
+              <div class="flex gap-2">
+                <button type="button" data-preview-url="templates/02-atelier-kanso-editorial/index.html" data-preview-title="Atelier Kanso — Studio Éditorial" data-preview-buy-key="kanso" data-preview-buy-title="Atelier Kanso — Editorial Studio" data-preview-buy-price="35 €" data-preview-buy-zip="dist/02-atelier-kanso-editorial.zip" class="flex-1 rounded-lg border border-[var(--border-strong)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+                  Aperçu Rapide
+                </button>
+                <a href="templates/02-atelier-kanso-editorial/index.html" target="_blank" rel="noopener noreferrer" class="btn-interactive inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Ouvrir Atelier Kanso dans un nouvel onglet">
+                  ↗
+                </a>
+              </div>
+              <button type="button" data-buy-key="kanso" data-buy-title="Atelier Kanso — Editorial Studio" data-buy-price="35 €" data-buy-zip="dist/02-atelier-kanso-editorial.zip" class="w-full rounded-lg bg-[#c2410c] py-2.5 text-xs font-semibold text-white hover:opacity-90">
+                Acheter · 35 €
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: VortexAPI -->
+          <article data-template-cat="devtools" style="view-transition-name: store-card-3" class="store-card group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
+            <div>
+              <div class="mb-5 flex h-44 flex-col justify-between rounded-xl border border-emerald-500/25 bg-[#09090b] p-4 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-emerald-600 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">DevTools / API</span>
+                  <span class="font-mono text-[10px] text-emerald-400">14ms P99</span>
+                </div>
+                <div class="rounded border border-zinc-800 bg-zinc-950 p-2.5 font-mono text-[10px] leading-relaxed text-zinc-300">
+                  <p><span class="text-emerald-400">$</span> curl edge.vortex.dev/v3</p>
+                  <p class="text-zinc-500">→ 200 OK · cached<span class="term-cursor ml-1 inline-block h-3 w-1.5 bg-emerald-400 align-middle"></span></p>
+                </div>
+                <p class="font-mono text-base font-semibold text-emerald-400">vortex.dev</p>
+              </div>
+
+              <div class="flex items-baseline justify-between">
+                <h3 class="text-lg font-bold text-[var(--text-primary)]">VortexAPI</h3>
+                <span class="text-lg font-extrabold text-emerald-500">39 €</span>
+              </div>
+              <p class="mt-2 text-sm text-[var(--text-secondary)]">
+                Grille technique 1px, onglets code TS/Python/cURL avec bouton Copier et estimateur de volume.
+              </p>
+            </div>
+            <div class="mt-6 space-y-2">
+              <div class="flex gap-2">
+                <button type="button" data-preview-url="templates/03-vortex-devtools-api/index.html" data-preview-title="VortexAPI — DevTools &amp; Edge" data-preview-buy-key="vortex" data-preview-buy-title="VortexAPI — DevTools Template" data-preview-buy-price="39 €" data-preview-buy-zip="dist/03-vortex-devtools-api.zip" class="flex-1 rounded-lg border border-[var(--border-strong)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+                  Aperçu Rapide
+                </button>
+                <a href="templates/03-vortex-devtools-api/index.html" target="_blank" rel="noopener noreferrer" class="btn-interactive inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Ouvrir VortexAPI dans un nouvel onglet">
+                  ↗
+                </a>
+              </div>
+              <button type="button" data-buy-key="vortex" data-buy-title="VortexAPI — DevTools Template" data-buy-price="39 €" data-buy-zip="dist/03-vortex-devtools-api.zip" class="w-full rounded-lg bg-emerald-600 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500">
+                Acheter · 39 €
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Maison Solaire -->
+          <article data-template-cat="local" style="view-transition-name: store-card-4" class="store-card group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
+            <div>
+              <div class="mb-5 flex h-44 flex-col justify-between rounded-xl border border-[#3f6212]/25 bg-[#f7f5f0] p-4 text-[#1a1c18]">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-[#3f6212] px-2.5 py-0.5 text-[10px] font-semibold text-white">Table &amp; Artisan</span>
+                  <span class="text-[10px] font-semibold text-[#b45309]">★ 4.9 / 5</span>
+                </div>
+                <div class="rounded-lg border border-[#1a1c18]/10 bg-[#efeae1] p-2.5">
+                  <p class="text-[10px] font-semibold uppercase tracking-wider text-[#b45309]">Menu du Marché</p>
+                  <p class="mt-0.5 font-serif text-sm italic text-[#1a1c18]">Loup rôti au fenouil · 34 €</p>
+                </div>
+                <p class="font-serif text-lg font-semibold text-[#1a1c18]">Maison Solaire</p>
+              </div>
+
+              <div class="flex items-baseline justify-between">
+                <h3 class="text-lg font-bold text-[var(--text-primary)]">Maison Solaire</h3>
+                <span class="text-lg font-extrabold text-[#3f6212]">29 €</span>
+              </div>
+              <p class="mt-2 text-sm text-[var(--text-secondary)]">
+                Restaurant, artisan &amp; commerce local : carte filtrable par service, avis clients et réservation &lt;dialog&gt;.
+              </p>
+            </div>
+            <div class="mt-6 space-y-2">
+              <div class="flex gap-2">
+                <button type="button" data-preview-url="templates/04-maison-solaire-local/index.html" data-preview-title="Maison Solaire — Table &amp; Artisan" data-preview-buy-key="solaire" data-preview-buy-title="Maison Solaire — Local Template" data-preview-buy-price="29 €" data-preview-buy-zip="dist/04-maison-solaire-local.zip" class="flex-1 rounded-lg border border-[var(--border-strong)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+                  Aperçu Rapide
+                </button>
+                <a href="templates/04-maison-solaire-local/index.html" target="_blank" rel="noopener noreferrer" class="btn-interactive inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Ouvrir Maison Solaire dans un nouvel onglet">
+                  ↗
+                </a>
+              </div>
+              <button type="button" data-buy-key="solaire" data-buy-title="Maison Solaire — Local Template" data-buy-price="29 €" data-buy-zip="dist/04-maison-solaire-local.zip" class="w-full rounded-lg bg-[#3f6212] py-2.5 text-xs font-semibold text-white hover:opacity-90">
+                Acheter · 29 €
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- All-Access Bundle Offer -->
+    <section id="bundle" class="reveal-on-scroll border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <span class="rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-500">Meilleure Offre · Économisez 53 €</span>
+        <h2 class="mt-4 text-3xl font-extrabold text-[var(--text-primary)]">Pack Complet — Les 4 Templates + Licence Agence</h2>
+        <p class="mt-3 text-sm text-[var(--text-secondary)]">
+          Obtenez PulseFlow AI (29 €) + Atelier Kanso (35 €) + VortexAPI (39 €) + Maison Solaire (29 €) avec licence clients illimitée pour un seul paiement.
+        </p>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <span class="text-xl text-[var(--text-muted)] line-through">132 €</span>
+          <span class="text-4xl font-extrabold text-[var(--text-primary)]">79 €</span>
+        </div>
+        <button type="button" data-buy-key="bundle" data-buy-title="Pack Complet KansoCraft (4 Templates)" data-buy-price="79 €" data-buy-zip="dist/00-kansocraft-full-bundle.zip" class="mt-6 min-h-11 rounded-xl bg-indigo-600 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500">
+          Obtenir le Bundle Complet
+        </button>
+      </div>
+    </section>
+
+    <!-- Why Section -->
+    <section id="why" class="py-16">
+      <div class="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-3 sm:px-6">
+        <div class="reveal-on-scroll rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6" style="--reveal-delay: 0ms">
+          <h3 class="font-bold text-[var(--text-primary)]">1. Zéro-Build &amp; Rapide</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">Pas de Webpack ni de dépendances cassées. Modifiez <code class="font-mono text-xs">tokens.css</code> et déployez directement.</p>
+        </div>
+        <div class="reveal-on-scroll rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6" style="--reveal-delay: 90ms">
+          <h3 class="font-bold text-[var(--text-primary)]">2. Standards Web Modernes</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">Modales natives <code class="font-mono text-xs">&lt;dialog&gt;</code>, <code class="font-mono text-xs">light-dark()</code>, <code class="font-mono text-xs">prefers-reduced-motion</code>, et contraste WCAG 2.2 AA.</p>
+        </div>
+        <div class="reveal-on-scroll rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6" style="--reveal-delay: 180ms">
+          <h3 class="font-bold text-[var(--text-primary)]">3. Licence Commerciale Claire</h3>
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">Utilisable sur un nombre illimité de projets personnels et clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buyer FAQ (<details>) -->
+    <section id="faq" class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="text-center text-2xl font-bold text-[var(--text-primary)]">Questions Fréquentes</h2>
+        <div class="mt-8 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-6">
+          <details class="py-4" open>
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm font-semibold text-[var(--text-primary)]">
+              <span>Faut-il installer Node.js ou npm pour utiliser les modèles ?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Non. Chaque template est 100 % zéro-build (HTML5 + Tailwind CSS v4 CDN + JS Vanilla). Ouvrez <code class="font-mono text-xs">index.html</code> ou glissez le dossier sur Netlify, Vercel ou Cloudflare Pages.
+            </p>
+          </details>
+          <details class="py-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm font-semibold text-[var(--text-primary)]">
+              <span>Puis-je utiliser les modèles pour mes clients ?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Oui. Chaque licence inclut un usage illimité pour vos sites personnels et projets clients (seule la revente du code source tel quel comme template est interdite).
+            </p>
+          </details>
+          <details class="py-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm font-semibold text-[var(--text-primary)]">
+              <span>Comment connecter mes formulaires et paiements ?</span>
+              <svg class="faq-chevron h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Les formulaires sont prêts pour Formspree, Tally ou votre propre endpoint API, et les boutons d'achat se connectent directement à vos liens Gumroad, Lemon Squeezy ou Stripe Payment Links.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border-subtle)] py-8 text-center text-xs text-[var(--text-muted)]">
+    &copy; 2026 KansoCraft Studio · Prêt à connecter à Gumroad / Lemon Squeezy.
+  </footer>
+
+  <!-- Checkout / Gumroad Link Modal -->
+  <dialog id="buy-dialog" closedby="any" aria-labelledby="buy-item-title" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl p-6">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 id="buy-item-title" class="text-lg font-bold text-[var(--text-primary)]">Template</h1>
+        <p class="mt-1 text-2xl font-extrabold text-indigo-500" id="buy-item-price">29 €</p>
+      </div>
+      <button type="button" command="close" commandfor="buy-dialog" class="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]" aria-label="Fermer">✕</button>
+    </div>
+    <p class="mt-4 text-sm text-[var(--text-secondary)]">
+      Pour finaliser la mise en vente : connecte ce bouton à ton lien produit <strong>Gumroad</strong> ou <strong>Lemon Squeezy</strong> et uploade l'archive :
+    </p>
+    <p id="buy-item-zip" class="mt-2 rounded-lg bg-[var(--bg-elevated)] px-3 py-2 font-mono text-xs text-[var(--text-primary)]"></p>
+    <div class="mt-6 flex justify-end">
+      <button type="button" command="close" commandfor="buy-dialog" class="rounded-lg bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-page)]">
+        Compris
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Live Quick-Preview Iframe Modal (Desktop / Mobile 390px) -->
+  <dialog id="preview-dialog" closedby="any" aria-labelledby="preview-title" class="m-auto open:flex h-[86vh] w-[calc(100%-1.5rem)] max-w-6xl flex-col overflow-hidden rounded-2xl p-0">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+      <div class="flex items-center gap-3">
+        <h1 id="preview-title" class="text-sm font-bold text-[var(--text-primary)]">Aperçu du modèle</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div role="group" aria-label="Taille d'écran" class="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-0.5">
+          <button type="button" data-preview-viewport="desktop" aria-pressed="true" class="rounded-md bg-[var(--text-primary)] px-2.5 py-1 text-xs font-medium text-[var(--bg-page)]">
+            Desktop
+          </button>
+          <button type="button" data-preview-viewport="mobile" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
+            Mobile (390px)
+          </button>
+        </div>
+
+        <a id="preview-external-link" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+          Nouvel onglet ↗
+        </a>
+        <button id="preview-buy-btn" type="button" class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500">
+          Acheter
+        </button>
+        <button type="button" command="close" commandfor="preview-dialog" class="rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]" aria-label="Fermer l'aperçu">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-1 justify-center overflow-auto bg-[var(--bg-elevated)] p-2 sm:p-4">
+      <iframe id="preview-iframe" title="Aperçu interactif du template" src="about:blank" sandbox="allow-scripts allow-forms allow-same-origin" referrerpolicy="no-referrer" class="h-full w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] shadow-xl transition-[width] duration-300"></iframe>
+    </div>
+  </dialog>
+
+  <script src="assets/js/store.js" defer></script>
+</body>
+</html>

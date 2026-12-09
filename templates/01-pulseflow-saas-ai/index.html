@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseFlow AI — Automatisez vos workflows IA &amp; livrez plus vite</title>
+  <meta name="description" content="PulseFlow AI connecte vos API, orchestre vos agents IA et supervise latence, coûts et précision depuis un seul tableau de bord.">
+
+  <!-- Color Scheme + FOUC Prevention -->
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="PulseFlow AI — Automatisez vos workflows IA & livrez plus vite">
+  <meta property="og:description" content="Plateforme d'automatisation de workflows IA pour les équipes produit exigeantes.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 Play CDN (zero-build) + Custom Design Tokens -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/20 selection:text-indigo-500">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Skip Link (Accessibility) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+    Aller au contenu principal
+  </a>
+
+  <!-- Header / Sticky Glass Navbar -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--text-primary)]">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-sm">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </span>
+        <span>PulseFlow<span class="text-indigo-500">.ai</span></span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden items-center gap-7 text-sm font-medium text-[var(--text-secondary)] md:flex">
+        <a href="#features" class="transition-colors hover:text-[var(--text-primary)]">Fonctionnalités</a>
+        <a href="#workflow" class="transition-colors hover:text-[var(--text-primary)]">Workflow</a>
+        <a href="#testimonials" class="transition-colors hover:text-[var(--text-primary)]">Clients</a>
+        <a href="#pricing" class="transition-colors hover:text-[var(--text-primary)]">Tarifs</a>
+        <a href="#faq" class="transition-colors hover:text-[var(--text-primary)]">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]" aria-label="Changer de thème">
+          <span class="theme-icon-light" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="theme-icon-dark" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" command="show-modal" commandfor="demo-dialog" class="hidden rounded-lg px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] sm:inline-flex">
+          Démo live
+        </button>
+        <a href="#pricing" class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500">
+          Essai gratuit
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] md:hidden" aria-label="Ouvrir le menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 md:hidden">
+      <nav aria-label="Navigation mobile" class="flex flex-col gap-3 text-sm font-medium text-[var(--text-secondary)]">
+        <a href="#features" class="rounded-md px-2 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]">Fonctionnalités</a>
+        <a href="#workflow" class="rounded-md px-2 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]">Workflow</a>
+        <a href="#testimonials" class="rounded-md px-2 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]">Clients</a>
+        <a href="#pricing" class="rounded-md px-2 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]">Tarifs</a>
+        <a href="#faq" class="rounded-md px-2 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]">FAQ</a>
+        <button type="button" command="show-modal" commandfor="demo-dialog" class="mt-2 w-full rounded-lg border border-[var(--border-strong)] px-3 py-2 text-left font-semibold text-[var(--text-primary)]">
+          Réserver une démo
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-glow relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <div class="hero-stagger mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)] shadow-sm" style="--delay: 0ms">
+            <span class="live-dot h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span>PulseFlow 2.4 est disponible — Pipelines d'agents autonomes</span>
+          </div>
+
+          <h1 class="hero-stagger text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-6xl sm:leading-[1.08]" style="--delay: 80ms">
+            Déployez vos workflows IA en
+            <span class="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">quelques minutes.</span>
+          </h1>
+
+          <p class="hero-stagger mx-auto mt-6 max-w-[62ch] text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl" style="--delay: 160ms">
+            Connectez vos API, orchestrez vos agents LLM multi-étapes et pilotez latence, coûts et précision depuis une seule console.
+          </p>
+
+          <div class="hero-stagger mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row" style="--delay: 240ms">
+            <a href="#pricing" class="btn-interactive inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:bg-indigo-500 sm:w-auto">
+              <span>Essai gratuit 14 jours</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/>
+              </svg>
+            </a>
+            <button type="button" command="show-modal" commandfor="demo-dialog" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-elevated)] sm:w-auto">
+              <svg class="h-4 w-4 text-indigo-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span>Demander une démo</span>
+            </button>
+          </div>
+          <p class="mt-4 text-xs text-[var(--text-muted)]">Sans carte bancaire · Conforme SOC2 Type II · SLA 99,99 %</p>
+        </div>
+
+        <!-- Product UI Preview Card -->
+        <div class="reveal-on-scroll mt-14 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2 shadow-2xl sm:mt-16 sm:p-3">
+          <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 sm:p-6">
+            <!-- Window Top Bar -->
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
+              <div class="flex min-w-0 items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full bg-rose-500/80"></span>
+                <span class="h-3 w-3 shrink-0 rounded-full bg-amber-500/80"></span>
+                <span class="h-3 w-3 shrink-0 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 truncate rounded-md bg-[var(--bg-surface-elevated)] px-2.5 py-0.5 font-mono text-xs text-[var(--text-muted)] sm:ml-3">app.pulseflow.ai/pipelines/prod</span>
+              </div>
+              <span class="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-500">Systèmes opérationnels</span>
+            </div>
+
+            <!-- Simulated KPI Grid -->
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-medium text-[var(--text-muted)]">Exécutions mensuelles</p>
+                  <div class="flex h-5 items-end gap-0.5" aria-hidden="true">
+                    <span class="spark-bar h-2 w-1 rounded-full bg-emerald-500/40" style="--bar-delay: 0ms"></span>
+                    <span class="spark-bar h-3 w-1 rounded-full bg-emerald-500/60" style="--bar-delay: 150ms"></span>
+                    <span class="spark-bar h-4 w-1 rounded-full bg-emerald-500/80" style="--bar-delay: 300ms"></span>
+                    <span class="spark-bar h-5 w-1 rounded-full bg-emerald-500" style="--bar-delay: 450ms"></span>
+                  </div>
+                </div>
+                <p class="mt-1.5 text-2xl font-bold text-[var(--text-primary)]" data-counter-target="2481920" data-counter-decimals="0">2,481,920</p>
+                <p class="mt-1 text-xs font-medium text-emerald-500">+24,8 % vs 30j précédents</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-medium text-[var(--text-muted)]">Latence médiane P50</p>
+                  <div class="flex h-5 items-end gap-0.5" aria-hidden="true">
+                    <span class="spark-bar h-5 w-1 rounded-full bg-indigo-500/40" style="--bar-delay: 100ms"></span>
+                    <span class="spark-bar h-4 w-1 rounded-full bg-indigo-500/60" style="--bar-delay: 250ms"></span>
+                    <span class="spark-bar h-3 w-1 rounded-full bg-indigo-500/80" style="--bar-delay: 400ms"></span>
+                    <span class="spark-bar h-2.5 w-1 rounded-full bg-indigo-500" style="--bar-delay: 550ms"></span>
+                  </div>
+                </div>
+                <p class="mt-1.5 text-2xl font-bold text-[var(--text-primary)]" data-counter-target="142" data-counter-decimals="0" data-counter-suffix=" ms">142 ms</p>
+                <p class="mt-1 text-xs font-medium text-indigo-500">-38 % grâce au routage edge</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-medium text-[var(--text-muted)]">Taux de réussite Evals</p>
+                  <div class="flex h-5 items-end gap-0.5" aria-hidden="true">
+                    <span class="spark-bar h-3.5 w-1 rounded-full bg-cyan-500/50" style="--bar-delay: 50ms"></span>
+                    <span class="spark-bar h-4.5 w-1 rounded-full bg-cyan-500/75" style="--bar-delay: 200ms"></span>
+                    <span class="spark-bar h-4 w-1 rounded-full bg-cyan-500/80" style="--bar-delay: 350ms"></span>
+                    <span class="spark-bar h-5 w-1 rounded-full bg-cyan-500" style="--bar-delay: 500ms"></span>
+                  </div>
+                </div>
+                <p class="mt-1.5 text-2xl font-bold text-[var(--text-primary)]" data-counter-target="99.4" data-counter-decimals="1" data-counter-suffix="%">99.4%</p>
+                <p class="mt-1 text-xs font-medium text-[var(--text-secondary)]">Fallback automatique actif</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof Logos -->
+    <section aria-label="Entreprises clientes" class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-10">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+          Adopté par plus de 1 200 équipes d'ingénierie
+        </p>
+        <div class="mt-6 grid grid-cols-2 items-center justify-items-center gap-6 text-base font-bold tracking-tight text-[var(--text-muted)] sm:grid-cols-5">
+          <span>ACME CORP</span>
+          <span>VERCELISH</span>
+          <span>RAYCASTING</span>
+          <span>LINEARITY</span>
+          <span class="col-span-2 sm:col-span-1">STRATA AI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Features -->
+    <section id="features" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Tout le nécessaire pour passer l'IA en production
+          </h2>
+          <p class="mt-4 text-base text-[var(--text-secondary)]">
+            Fini les scripts fragiles assemblés à la main. PulseFlow offre orchestration visuelle, garde-fous déterministes et observabilité instantanée.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-6">
+          <!-- Feature 1 (Large) -->
+          <article class="bento-card reveal-on-scroll rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-sm md:col-span-4" style="--reveal-delay: 0ms">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-500">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h16"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[var(--text-primary)]">Routeur Edge Multi-Modèles</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Aiguillez automatiquement chaque requête entre modèles rapides et modèles frontières selon la complexité, la latence cible et votre budget — sans modifier votre code.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="rounded-md bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">auto-fallback</span>
+              <span class="rounded-md bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">semantic-cache</span>
+              <span class="rounded-md bg-[var(--bg-surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">rate-guard</span>
+            </div>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="bento-card reveal-on-scroll rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-sm md:col-span-2" style="--reveal-delay: 80ms">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-500">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[var(--text-primary)]">Protection PII &amp; Prompts</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Anonymisez les données sensibles avant qu'elles ne quittent votre VPC et bloquez les injections de prompt à la périphérie.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="bento-card reveal-on-scroll rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-sm md:col-span-2" style="--reveal-delay: 120ms">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-500">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[var(--text-primary)]">Replay de Traces en Direct</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Inspectez chaque token, appel d'outil et pic de latence. Rejouez un cas d'échec sur un nouveau prompt en un clic.
+            </p>
+          </article>
+
+          <!-- Feature 4 (Large) -->
+          <article class="bento-card reveal-on-scroll rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 shadow-sm md:col-span-4" style="--reveal-delay: 180ms">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-violet-500/15 text-violet-500">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[var(--text-primary)]">SDKs Pensés pour les Développeurs</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Intégration TypeScript, Python et REST avec streaming natif, schémas typés et reprises automatiques.
+            </p>
+            <pre class="mt-4 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5 font-mono text-xs text-[var(--text-secondary)]"><code>const result = await pulseflow.run("support-triage", { ticketId: "TK-402" });</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Workflow Section -->
+    <section id="workflow" class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            De l'idée à la production en 3 étapes
+          </h2>
+        </div>
+        <div class="mt-14 grid gap-8 md:grid-cols-3">
+          <div class="reveal-on-scroll" style="--reveal-delay: 0ms">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">1</span>
+            <h3 class="mt-4 text-lg font-semibold text-[var(--text-primary)]">Connectez vos sources</h3>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">Branchez Postgres, Notion, Slack ou tout webhook en moins de 60 secondes avec des clés à portée limitée.</p>
+          </div>
+          <div class="reveal-on-scroll" style="--reveal-delay: 90ms">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">2</span>
+            <h3 class="mt-4 text-lg font-semibold text-[var(--text-primary)]">Définissez garde-fous &amp; evals</h3>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">Validez vos schémas JSON, budgets de latence et tests de non-régression avant chaque mise en ligne.</p>
+          </div>
+          <div class="reveal-on-scroll" style="--reveal-delay: 180ms">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">3</span>
+            <h3 class="mt-4 text-lg font-semibold text-[var(--text-primary)]">Passez à l'échelle sereinement</h3>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">Déployez sur 35 régions edge avec alertes de coûts en temps réel et zéro démarrage à froid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Proof / Testimonials -->
+    <section id="testimonials" class="border-b border-[var(--border-subtle)] py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-semibold tracking-wider uppercase text-indigo-500">Retours Clients</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Pourquoi les équipes d'ingénierie choisissent PulseFlow
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <article class="bento-card reveal-on-scroll flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7" style="--reveal-delay: 0ms">
+            <div>
+              <span class="inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-500">-42 % Coût LLM</span>
+              <p class="mt-5 max-w-[60ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                « Le routeur edge de PulseFlow oriente les tâches simples vers des modèles rapides et réserve les modèles lourds aux cas complexes. Rentabilisé dès le premier jour. »
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-xs font-bold text-white" aria-hidden="true">ML</span>
+              <div>
+                <p class="text-sm font-semibold text-[var(--text-primary)]">Maya Lin</p>
+                <p class="text-xs text-[var(--text-muted)]">VP Engineering @ Linearity</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card reveal-on-scroll flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7" style="--reveal-delay: 80ms">
+            <div>
+              <span class="inline-block rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-500">Triage 3× plus rapide</span>
+              <p class="mt-5 max-w-[60ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                « Le replay de traces en direct a réduit nos cycles de débogage de plusieurs heures à quelques minutes. Chaque modification est testée avant la mise en production. »
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-xs font-bold text-white" aria-hidden="true">TK</span>
+              <div>
+                <p class="text-sm font-semibold text-[var(--text-primary)]">Tomasz Kowalski</p>
+                <p class="text-xs text-[var(--text-muted)]">CTO @ Strata AI</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card reveal-on-scroll flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7" style="--reveal-delay: 160ms">
+            <div>
+              <span class="inline-block rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-500">99,98 % Précision JSON</span>
+              <p class="mt-5 max-w-[60ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                « L'anonymisation PII intégrée et les garde-fous JSON déterministes nous ont permis de passer l'audit sécurité grand compte en deux semaines. »
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-emerald-500 text-xs font-bold text-white" aria-hidden="true">ER</span>
+              <div>
+                <p class="text-sm font-semibold text-[var(--text-primary)]">Elena Rostova</p>
+                <p class="text-xs text-[var(--text-muted)]">Staff AI Lead @ Raycasting</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pricing Section -->
+    <section id="pricing" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Une tarification lisible qui évolue avec vous
+          </h2>
+          <p class="mt-4 text-base text-[var(--text-secondary)]">
+            Démarrez gratuitement et passez au palier supérieur uniquement lorsque votre volume l'exige.
+          </p>
+
+          <!-- Billing Toggle -->
+          <div class="mt-8 inline-flex items-center gap-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2">
+            <span class="text-sm font-medium text-[var(--text-secondary)]">Mensuel</span>
+            <button id="billing-toggle" type="button" role="switch" aria-checked="true" aria-label="Basculer facturation annuelle" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-indigo-600 p-0.5 transition-colors">
+              <span data-toggle-thumb class="inline-block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200"></span>
+            </button>
+            <span class="text-sm font-medium text-[var(--text-primary)]">
+              Annuel <span class="ml-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-500">-20 %</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <!-- Starter -->
+          <article class="pricing-card flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8">
+            <div>
+              <h3 class="text-lg font-semibold text-[var(--text-primary)]">Starter</h3>
+              <p class="mt-1 text-sm text-[var(--text-secondary)]">Pour les indépendants et prototypes.</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="text-4xl font-extrabold text-[var(--text-primary)]">0 €</span>
+                <span class="text-sm text-[var(--text-muted)]">/pour toujours</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                <li>✓ 10 000 exécutions / mois</li>
+                <li>✓ 2 pipelines actifs</li>
+                <li>✓ Rétention des traces 7 jours</li>
+                <li>✓ Support communautaire Discord</li>
+              </ul>
+            </div>
+            <button type="button" command="show-modal" commandfor="demo-dialog" class="mt-8 min-h-11 w-full rounded-xl border border-[var(--border-strong)] py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-elevated)]">
+              Commencer gratuitement
+            </button>
+          </article>
+
+          <!-- Pro (Highlighted) -->
+          <article class="pricing-card relative flex flex-col justify-between rounded-2xl border-2 border-indigo-500 bg-[var(--bg-surface)] p-8 shadow-xl shadow-indigo-500/10">
+            <span class="absolute -top-3.5 right-6 rounded-full bg-indigo-600 px-3 py-0.5 text-xs font-semibold text-white">Le plus populaire</span>
+            <div>
+              <h3 class="text-lg font-semibold text-[var(--text-primary)]">Équipe Pro</h3>
+              <p class="mt-1 text-sm text-[var(--text-secondary)]">Pour les startups qui livrent de l'IA en prod.</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="text-4xl font-extrabold text-[var(--text-primary)]" data-price-monthly="49 €" data-price-yearly="39 €">39 €</span>
+                <span class="text-sm text-[var(--text-muted)]" data-billing-period>/mois (facturé/an)</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                <li>✓ 500 000 exécutions / mois</li>
+                <li>✓ Pipelines &amp; membres illimités</li>
+                <li>✓ Replay des traces &amp; evals 90 jours</li>
+                <li>✓ Cache sémantique &amp; auto-fallback</li>
+              </ul>
+            </div>
+            <button type="button" command="show-modal" commandfor="demo-dialog" class="mt-8 min-h-11 w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500">
+              Essai 14 jours offert
+            </button>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="pricing-card flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8">
+            <div>
+              <h3 class="text-lg font-semibold text-[var(--text-primary)]">Scale</h3>
+              <p class="mt-1 text-sm text-[var(--text-secondary)]">Pour les organisations à fort volume.</p>
+              <div class="mt-6 flex items-baseline gap-1.5">
+                <span class="text-4xl font-extrabold text-[var(--text-primary)]" data-price-monthly="199 €" data-price-yearly="159 €">159 €</span>
+                <span class="text-sm text-[var(--text-muted)]" data-billing-period>/mois (facturé/an)</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-[var(--text-secondary)]">
+                <li>✓ 5M+ exécutions / mois</li>
+                <li>✓ VPC privé &amp; SAML SSO</li>
+                <li>✓ Règles PII sur mesure</li>
+                <li>✓ Canal Slack dédié &amp; SLA 99,99 %</li>
+              </ul>
+            </div>
+            <button type="button" command="show-modal" commandfor="demo-dialog" class="mt-8 min-h-11 w-full rounded-xl border border-[var(--border-strong)] py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-elevated)]">
+              Contacter l'équipe
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Native <details> FAQ -->
+    <section id="faq" class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-center text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          Questions fréquentes
+        </h2>
+        <div class="mt-10 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-6">
+          <details class="group py-5" open>
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-base font-semibold text-[var(--text-primary)]">
+              <span>Puis-je utiliser mes propres clés API LLM ?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Oui. Connectez vos clés OpenAI, Anthropic, Google Gemini ou vos endpoints vLLM auto-hébergés dans notre coffre chiffré sans aucune marge sur les tokens.
+            </p>
+          </details>
+
+          <details class="group py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-base font-semibold text-[var(--text-primary)]">
+              <span>Comment fonctionne l'essai gratuit de 14 jours ?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Vous accédez à toutes les fonctionnalités Équipe Pro pendant 14 jours sans saisir de carte bancaire. Vous pouvez ensuite rester en Starter ou évoluer à tout moment.
+            </p>
+          </details>
+
+          <details class="group py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-base font-semibold text-[var(--text-primary)]">
+              <span>Mes données clients servent-elles à entraîner des modèles ?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-[var(--text-muted)] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Jamais. Toutes les requêtes sont chiffrées en transit et au repos, avec des accords de rétention nulle chez nos fournisseurs partenaires.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final High-Contrast Conversion CTA -->
+    <section class="py-16 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="hero-glow reveal-on-scroll rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center shadow-xl sm:p-12">
+          <h2 class="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Prêt à livrer des workflows IA fiables en quelques minutes ?
+          </h2>
+          <p class="mx-auto mt-4 max-w-[58ch] text-base leading-relaxed text-[var(--text-secondary)]">
+            Démarrez gratuitement avec 10 000 exécutions par mois. Sans carte bancaire, sans engagement.
+          </p>
+          <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <a href="#pricing" class="btn-interactive inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500 sm:w-auto">
+              Essai gratuit 14 jours
+            </a>
+            <button type="button" command="show-modal" commandfor="demo-dialog" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] sm:w-auto">
+              Réserver une démo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border-subtle)] py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-2 md:items-center">
+        <div>
+          <p class="text-lg font-bold text-[var(--text-primary)]">PulseFlow<span class="text-indigo-500">.ai</span></p>
+          <p class="mt-2 max-w-sm text-sm text-[var(--text-secondary)]">
+            Recevez nos nouveautés produit et retours d'ingénierie IA une fois par mois. Zéro spam.
+          </p>
+        </div>
+
+        <form id="newsletter-form" class="flex flex-col gap-2.5 sm:flex-row sm:justify-end">
+          <label for="newsletter-email" class="sr-only">Adresse e-mail</label>
+          <input id="newsletter-email" type="email" required maxlength="120" autocomplete="email" placeholder="vous@entreprise.fr" class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-indigo-500 focus:outline-none sm:max-w-xs">
+          <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500">
+            S'inscrire
+          </button>
+        </form>
+      </div>
+      <p id="newsletter-feedback" class="mt-3 hidden text-right text-xs font-medium text-emerald-500">
+        Inscription confirmée ! Consultez votre boîte mail.
+      </p>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8 text-xs text-[var(--text-muted)] sm:flex-row">
+        <p>&copy; 2026 PulseFlow AI Inc. Tous droits réservés.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-[var(--text-primary)]">Confidentialité</a>
+          <a href="#" class="hover:text-[var(--text-primary)]">Conditions</a>
+          <a href="#" class="hover:text-[var(--text-primary)]">Statut</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Native <dialog> Modal for Demo Booking -->
+  <dialog id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl p-6 sm:p-7">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 id="demo-dialog-title" class="text-xl font-bold text-[var(--text-primary)]">Réserver une démo</h1>
+        <p class="mt-1 text-sm text-[var(--text-secondary)]">Découvrez comment PulseFlow automatise votre stack IA en 15 min.</p>
+      </div>
+      <button type="button" command="close" commandfor="demo-dialog" class="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]" aria-label="Fermer la fenêtre">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="demo-form" class="mt-5 space-y-4">
+      <div>
+        <label for="demo-name" class="block text-xs font-semibold text-[var(--text-secondary)]">Nom complet</label>
+        <input id="demo-name" name="name" type="text" required autofocus maxlength="80" autocomplete="name" placeholder="Alex Martin" class="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-indigo-500 focus:outline-none">
+      </div>
+      <div>
+        <label for="demo-email" class="block text-xs font-semibold text-[var(--text-secondary)]">E-mail professionnel</label>
+        <input id="demo-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="alex@entreprise.fr" class="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-indigo-500 focus:outline-none">
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" command="close" commandfor="demo-dialog" class="rounded-xl border border-[var(--border-strong)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          Annuler
+        </button>
+        <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+          Envoyer
+        </button>
+      </div>
+    </form>
+
+    <div id="demo-success" class="mt-5 hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
+      <p class="text-sm font-semibold text-emerald-500">Demande enregistrée !</p>
+      <p class="mt-1 text-xs text-[var(--text-secondary)]">Nous vous envoyons nos créneaux par e-mail très vite.</p>
+      <button type="button" command="close" commandfor="demo-dialog" class="mt-4 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500">
+        Terminer
+      </button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
